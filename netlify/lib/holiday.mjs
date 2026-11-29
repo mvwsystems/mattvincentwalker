@@ -18,6 +18,10 @@ export const PRODUCT_TAG = 'holiday-prompt-pack';
 // Prices live here, on the server, so the browser can never change them.
 export const PACK = { id: 'pack', name: 'The Ultimate Holiday Prompt Pack', amount: 2700 };
 export const BUMP = { id: 'muse', name: 'Muse Holiday Setup', amount: 4700 };
+// One-click offer on the thank-you page: a separate PaymentIntent on the card saved at checkout.
+export const UPSELL = { id: 'planner', name: 'The Holiday Planner Kit', amount: 1900 };
+export const UPSELL_TAG = 'holiday-upsell';
+export const UPSELL_WINDOW_SEC = 24 * 60 * 60; // the offer is only shown for a day after checkout
 
 // Private files: AES-256-GCM encrypted (the repo is public), bundled with the download
 // function (netlify.toml included_files), and blocked from public URLs by the /netlify/* rule.
@@ -30,10 +34,12 @@ export const FILES = {
   'pack-epub': { product: 'pack', format: 'EPUB', type: EPUB, file: 'holiday-prompt-pack.epub.enc', download: 'The Ultimate Holiday Prompt Pack.epub' },
   muse: { product: 'muse', format: 'PDF', type: PDF, file: 'muse-holiday-setup.pdf.enc', download: 'Muse Holiday Setup - The Guided Walkthrough.pdf' },
   'muse-epub': { product: 'muse', format: 'EPUB', type: EPUB, file: 'muse-holiday-setup.epub.enc', download: 'Muse Holiday Setup - The Guided Walkthrough.epub' },
+  planner: { product: 'planner', format: 'PDF', type: PDF, file: 'holiday-planner-kit.pdf.enc', download: 'The Holiday Planner Kit.pdf' },
 };
 export const PRODUCTS = {
   pack: { label: 'The Ultimate Holiday Prompt Pack', sub: '61 prompts · PDF to print, EPUB for e-readers' },
   muse: { label: 'Muse Holiday Setup', sub: 'The guided walkthrough · PDF to print, EPUB for e-readers' },
+  planner: { label: 'The Holiday Planner Kit', sub: '14 printable pages · PDF, US Letter' },
 };
 
 export const json = (statusCode, body) => ({
@@ -58,11 +64,12 @@ function encode(obj, prefix) {
   return out.filter(Boolean).join('&');
 }
 
-export async function stripe(method, endpoint, params) {
+export async function stripe(method, endpoint, params, opts = {}) {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) throw new Error('STRIPE_SECRET_KEY is not set');
   let url = `https://api.stripe.com/v1/${endpoint}`;
   const init = { method, headers: { Authorization: `Bearer ${key}` } };
+  if (opts.idempotencyKey) init.headers['Idempotency-Key'] = opts.idempotencyKey;
   if (params && method === 'GET') url += `?${encode(params)}`;
   else if (params) {
     init.headers['Content-Type'] = 'application/x-www-form-urlencoded';
@@ -81,14 +88,37 @@ export async function stripe(method, endpoint, params) {
 export const getIntent = (id) =>
   stripe('GET', `payment_intents/${encodeURIComponent(id)}`, { expand: ['latest_charge'] });
 
-// What a paid intent unlocks (products, not files).
+export const isOrder = (pi) => pi?.metadata?.product === PRODUCT_TAG;
+export const isUpsell = (pi) => pi?.metadata?.product === UPSELL_TAG;
+
+// What a paid intent unlocks (products, not files). The add-on is its own intent.
 export function entitlements(pi) {
-  if (!pi || pi.metadata?.product !== PRODUCT_TAG) return [];
+  if (isUpsell(pi)) return pi.metadata?.upsell === UPSELL.id ? [UPSELL.id] : [];
+  if (!isOrder(pi)) return [];
   return pi.metadata?.bump === '1' ? ['muse', 'pack'] : ['pack'];
 }
 export const canDownload = (pi, fileId) => Boolean(FILES[fileId]) && entitlements(pi).includes(FILES[fileId].product);
 
 export const isRefunded = (pi) => Boolean(pi?.latest_charge && typeof pi.latest_charge === 'object' && pi.latest_charge.refunded);
+
+// Can this paid order be offered the one-click add-on? It needs the card saved at checkout
+// (customer + payment_method, cards and card wallets only), a fresh order, and no refund.
+const BRANDS = { visa: 'Visa', mastercard: 'Mastercard', amex: 'American Express', discover: 'Discover', jcb: 'JCB', diners: 'Diners Club', unionpay: 'UnionPay' };
+const WALLETS = { apple_pay: 'Apple Pay', google_pay: 'Google Pay' };
+export function upsellOffer(pi, now = Date.now()) {
+  const ch = pi?.latest_charge && typeof pi.latest_charge === 'object' ? pi.latest_charge : null;
+  const card = ch?.payment_method_details?.type === 'card' ? ch.payment_method_details.card : null;
+  const fresh = now / 1000 - (pi?.created || 0) < UPSELL_WINDOW_SEC;
+  if (!isOrder(pi) || pi.status !== 'succeeded' || isRefunded(pi) || !pi.customer || !pi.payment_method || !card || !fresh) {
+    return { available: false };
+  }
+  const wallet = WALLETS[card.wallet?.type];
+  return {
+    available: true,
+    amount: UPSELL.amount,
+    card: wallet ? `${wallet} card ending in ${card.last4}` : `${BRANDS[card.brand] || 'card'} ending in ${card.last4}`,
+  };
+}
 
 // ── Download links: HMAC token so a link only works for its own order and file ──
 function tokenSecret() {
@@ -149,6 +179,7 @@ export function verifyStripeSignature(rawBody, header, secret, toleranceSec = 30
 const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function receiptEmail(pi) {
+  if (isUpsell(pi)) return upsellEmail(pi);
   const bump = pi.metadata?.bump === '1';
   const first = (pi.metadata?.name || '').trim().split(/\s+/)[0];
   const links = downloadLinks(pi);
@@ -217,8 +248,63 @@ export function receiptEmail(pi) {
   return { subject, html, text };
 }
 
+// Receipt for the one-click add-on: same look as the order receipt, one product.
+function upsellEmail(pi) {
+  const first = (pi.metadata?.name || '').trim().split(/\s+/)[0];
+  const [l] = downloadLinks(pi);
+  const total = `$${(pi.amount / 100).toFixed(2).replace(/\.00$/, '')}`;
+  const fmt = l.formats.map((x) => `<a href="${x.url}" style="display:inline-block;background:#d4b466;color:#1f3b2d;border-radius:999px;padding:11px 20px;margin:0 8px 8px 0;font-family:Arial,sans-serif;font-size:12px;font-weight:bold;letter-spacing:2px;text-decoration:none;">DOWNLOAD ${esc(x.format)}</a>`).join('');
+  const html = `<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:0;background:#f5efe3;">
+  <div style="max-width:600px;margin:0 auto;padding:28px 16px;">
+    <div style="background:#1f3b2d;border-radius:12px;padding:40px 32px;text-align:center;">
+      <div style="font-family:'Snell Roundhand',cursive;font-size:30px;color:#d4b466;">Added${first ? `, ${esc(first)}` : ''}</div>
+      <div style="font-family:Georgia,'Times New Roman',serif;font-size:28px;line-height:1.2;color:#f4ecdc;margin-top:8px;text-transform:uppercase;letter-spacing:1px;">Your planner kit is ready</div>
+      <div style="width:60px;height:1px;background:#d4b466;margin:22px auto 0;"></div>
+    </div>
+    <div style="background:#ffffff;border-radius:12px;padding:32px;margin-top:14px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65;color:#2a2a26;">
+      <p style="margin:0 0 20px;">Here is your download. The link works any time, so keep this email.</p>
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td style="padding:0 0 14px;">
+        <div style="background:#1f3b2d;border:1px solid #d4b466;border-radius:10px;padding:18px 22px 10px;">
+          <span style="display:block;font-family:Georgia,'Times New Roman',serif;font-size:19px;color:#f4ecdc;">${esc(l.label)}</span>
+          <span style="display:block;font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d4b466;margin:4px 0 14px;">${esc(l.sub).replace(/·/g, '&middot;')}</span>
+          ${fmt}
+        </div>
+      </td></tr></table>
+      <div style="border-top:1px solid #e6d7b6;margin:12px 0 20px;"></div>
+      <div style="font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#a88a45;margin-bottom:10px;">Where to start</div>
+      <p style="margin:0 0 12px;">Print <b>The Season at a Glance</b> (page 3) first and fill it with Prompt #1 from your pack. Every other page names the prompt that fills it, in the gold line at the top.</p>
+      <p style="margin:0;">Print a fresh copy whenever plans change. That is what they are for.</p>
+      <div style="border-top:1px solid #e6d7b6;margin:22px 0 16px;"></div>
+      <table role="presentation" width="100%" style="font-size:13px;color:#57524a;">
+        <tr><td>${esc(UPSELL.name)}</td><td align="right">${total}</td></tr>
+        <tr><td style="padding-top:6px;color:#2a2a26;"><b>Total paid</b></td><td align="right" style="padding-top:6px;color:#2a2a26;"><b>${total}</b></td></tr>
+      </table>
+      <p style="margin:18px 0 0;font-size:13px;color:#57524a;">This was a separate charge, added with one click after your pack order. It is covered by the same 30-day money-back guarantee: just reply to this email.</p>
+    </div>
+    <p style="font-family:Arial,sans-serif;font-size:11px;color:#8a8478;text-align:center;margin:18px 0 0;line-height:1.6;">
+      Questions? Reply here or write to mvw@mattvincentwalker.com<br>
+      &copy; ${new Date().getFullYear()} Superhuman LLC &middot; <a href="${SITE}/privacy" style="color:#8a8478;">Privacy</a> &middot; <a href="${SITE}/terms" style="color:#8a8478;">Terms</a>
+    </p>
+  </div>
+</body></html>`;
+  const text = [
+    `Added${first ? `, ${first}` : ''}. Your Holiday Planner Kit is ready.`,
+    '',
+    ...l.formats.map((x) => `- ${l.label} (${x.format}): ${x.url}`),
+    '',
+    'Start with The Season at a Glance (page 3) and Prompt #1 from your pack.',
+    '',
+    `Total paid: ${total} (a separate charge, added after your pack order)`,
+    '30-day money-back guarantee: just reply to this email.',
+    '',
+    'Matt Vincent Walker · mvw@mattvincentwalker.com',
+  ].join('\n');
+  return { subject: 'Your Holiday Planner Kit is here', html, text };
+}
+
 export async function sendReceiptOnce(pi) {
-  if (!pi || pi.status !== 'succeeded' || pi.metadata?.product !== PRODUCT_TAG) return { sent: false, reason: 'not-eligible' };
+  if (!pi || pi.status !== 'succeeded' || !(isOrder(pi) || isUpsell(pi))) return { sent: false, reason: 'not-eligible' };
   if (pi.metadata?.receipt_sent === '1') return { sent: false, reason: 'already-sent' };
   const to = pi.metadata?.email || pi.receipt_email;
   const key = process.env.RESEND_API_KEY;
@@ -239,7 +325,7 @@ export async function sendReceiptOnce(pi) {
       subject,
       html,
       text,
-      tags: [{ name: 'product', value: 'holiday' }],
+      tags: [{ name: 'product', value: isUpsell(pi) ? 'holiday-upsell' : 'holiday' }],
     }),
   });
   if (!res.ok) {

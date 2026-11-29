@@ -1,7 +1,7 @@
 // POST /.netlify/functions/holiday-webhook   (Stripe → Developers → Webhooks)
 // Listens for payment_intent.succeeded and emails the buyer their downloads,
 // even if they closed the tab before the thank-you page loaded.
-import { json, verifyStripeSignature, getIntent, sendReceiptOnce, PRODUCT_TAG } from '../lib/holiday.mjs';
+import { json, verifyStripeSignature, getIntent, sendReceiptOnce, PRODUCT_TAG, UPSELL_TAG } from '../lib/holiday.mjs';
 
 export const handler = async (event) => {
   if (event.httpMethod !== 'POST') return json(405, { ok: false });
@@ -15,7 +15,8 @@ export const handler = async (event) => {
   let evt;
   try { evt = JSON.parse(raw); } catch { return json(400, { ok: false }); }
 
-  if (evt.type === 'payment_intent.succeeded' && evt.data?.object?.metadata?.product === PRODUCT_TAG) {
+  const tag = evt.data?.object?.metadata?.product;
+  if (evt.type === 'payment_intent.succeeded' && (tag === PRODUCT_TAG || tag === UPSELL_TAG)) {
     try {
       // Re-fetch so the receipt_sent flag is current.
       const pi = await getIntent(evt.data.object.id);

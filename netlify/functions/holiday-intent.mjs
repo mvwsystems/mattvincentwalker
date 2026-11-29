@@ -17,10 +17,16 @@ export const handler = async (event) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(400, { ok: false, error: 'Please enter a valid email address.' });
 
   try {
+    // A Customer lets Stripe keep the card for the one-click add-on on the thank-you page.
+    const customer = await stripe('POST', 'customers', { name, email, metadata: { source: PRODUCT_TAG } });
     const pi = await stripe('POST', 'payment_intents', {
       amount: totalFor(bump),
       currency: 'usd',
       automatic_payment_methods: { enabled: 'true' },
+      customer: customer.id,
+      // Cards only (incl. Apple Pay / Google Pay), so no other payment method is hidden.
+      // Must match paymentMethodOptions in the checkout page's stripe.elements() call.
+      payment_method_options: { card: { setup_future_usage: 'off_session' } },
       receipt_email: email,
       description: bump ? `${PACK.name} + ${BUMP.name}` : PACK.name,
       metadata: {

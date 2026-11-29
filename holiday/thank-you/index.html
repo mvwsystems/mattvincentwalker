@@ -37,7 +37,39 @@
     </section>
 
     <div id="st-ok" hidden>
-      <section class="ty-card rise">
+      <!-- One-click add-on: shown by thank-you.js only when the order's card can be charged -->
+      <section class="ty-card up rise" id="up" data-state="offer" hidden aria-labelledby="upTitle">
+        <div class="up-grid">
+          <div class="up-visual" aria-hidden="true">
+            <img class="up-page up-p2" src="/holiday/img/planner-gifts.jpg" alt="" width="420" height="544">
+            <img class="up-page up-p1" src="/holiday/img/planner-countdown.jpg" alt="" width="420" height="544">
+            <img class="up-page up-cover" src="/holiday/img/planner-cover.jpg" alt="" width="520" height="673">
+          </div>
+          <div class="up-copy">
+            <span class="eyebrow">One last thing<span data-first></span></span>
+            <h2 id="upTitle">Your prompts make the plans. This is where they go.</h2>
+            <p class="up-lede"><b>The Holiday Planner Kit</b>: 14 printable pages, each matched to the prompt in your pack that fills it.</p>
+            <ul class="up-list">
+              <li>Gift tracker, 6-week countdown, both holiday menus, grocery list by store section</li>
+              <li>Cooking timeline, packing lists, Christmas morning, thank-you notes, January reset</li>
+              <li>Print it tonight. Reprint it whenever plans change.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="up-buy">
+          <button class="btn up-yes" id="upYes" type="button"><span class="up-spin" aria-hidden="true"></span><span id="upYesLabel">Yes, add it to my order &middot; $19</span></button>
+          <p class="up-card" id="upCard">One click. We&rsquo;ll charge your <span id="upCardName">card</span>. Nothing else to fill in.</p>
+          <p class="up-msg" id="upMsg" role="status" aria-live="polite"></p>
+          <button class="up-no" id="upNo" type="button">No thanks, take me to my downloads</button>
+          <p class="up-fine">Covered by the same 30-day guarantee as your pack. A separate $19 charge; your pack order is already complete.</p>
+        </div>
+        <div class="up-done" role="status">
+          <span class="up-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <div><b>Added.</b> The Holiday Planner Kit is in your downloads below, and a receipt is on its way to your inbox.</div>
+        </div>
+      </section>
+
+      <section class="ty-card rise" id="dlCard">
         <span class="eyebrow">Your downloads</span>
         <div class="dl" id="dl"></div>
         <p class="mailnote">A copy of these links is on its way to <b data-email></b>. They work any time, so keep that email.</p>

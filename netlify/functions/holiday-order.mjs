@@ -2,7 +2,7 @@
 // The thank-you pages call this with the params Stripe adds to the return URL.
 // Verifies the payment server-side, returns the download links, and sends the
 // receipt email if the webhook has not already done it.
-import { json, getIntent, entitlements, downloadLinks, sendReceiptOnce, isRefunded, returnPathFor } from '../lib/holiday.mjs';
+import { json, getIntent, entitlements, downloadLinks, sendReceiptOnce, isRefunded, returnPathFor, isOrder, upsellOffer } from '../lib/holiday.mjs';
 
 export const handler = async (event) => {
   const q = event.queryStringParameters || {};
@@ -19,7 +19,7 @@ export const handler = async (event) => {
   }
 
   // The client secret proves this visitor is the buyer (it only ever reaches their browser).
-  if (pi.client_secret !== cs || !entitlements(pi).length) return json(404, { ok: false, status: 'not_found' });
+  if (pi.client_secret !== cs || !isOrder(pi) || !entitlements(pi).length) return json(404, { ok: false, status: 'not_found' });
 
   const bump = pi.metadata?.bump === '1';
   const base = {
@@ -39,5 +39,24 @@ export const handler = async (event) => {
   let receipt = { sent: false, reason: 'already-sent' };
   try { receipt = await sendReceiptOnce(pi); } catch (e) { console.error('receipt fallback failed:', e.message); }
 
-  return json(200, { ...base, status: 'succeeded', downloads: downloadLinks(pi), emailed: receipt.sent || pi.metadata?.receipt_sent === '1' });
+  // The one-click add-on is a separate intent, linked from the order's metadata.
+  const downloads = downloadLinks(pi);
+  let offer = upsellOffer(pi);
+  if (pi.metadata?.upsell_pi) {
+    try {
+      const up = await getIntent(pi.metadata.upsell_pi);
+      if (up.status === 'succeeded' && !isRefunded(up) && entitlements(up).length) {
+        downloads.push(...downloadLinks(up));
+        offer = { available: false, purchased: true };
+        await sendReceiptOnce(up).catch((e) => console.error('upsell receipt fallback failed:', e.message));
+      } else if (up.status === 'succeeded' || up.status === 'processing') {
+        offer = { available: false }; // refunded or still settling: never offer it twice
+      }
+    } catch (e) {
+      console.error('upsell lookup failed:', e.message);
+      offer = { available: false };
+    }
+  }
+
+  return json(200, { ...base, status: 'succeeded', downloads, offer, emailed: receipt.sent || pi.metadata?.receipt_sent === '1' });
 };
