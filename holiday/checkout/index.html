@@ -315,6 +315,21 @@
       })
       .catch(notReady);
 
+    // Clear a field's error the moment it's fixed (typing or browser autofill), not on the next click.
+    var FIELD_ERR = { name: 'Please enter your name.', email: 'Please enter a valid email so we can send your downloads.' };
+    var fieldOk = { name: function (v) { return !!v; }, email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); } };
+    ['name', 'email'].forEach(function (id) {
+      var el = $(id);
+      var recheck = function () {
+        if (el.getAttribute('aria-invalid') === 'true' && fieldOk[id](el.value.trim())) {
+          el.setAttribute('aria-invalid', 'false');
+          if (errEl.textContent === FIELD_ERR[id]) showErr('');
+        }
+      };
+      el.addEventListener('input', recheck);
+      el.addEventListener('change', recheck);
+    });
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (busy || !ready) return;
@@ -323,8 +338,8 @@
       var okName = !!name, okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
       $('name').setAttribute('aria-invalid', String(!okName));
       $('email').setAttribute('aria-invalid', String(!okEmail));
-      if (!okName) { $('name').focus(); return showErr('Please enter your name.'); }
-      if (!okEmail) { $('email').focus(); return showErr('Please enter a valid email so we can send your downloads.'); }
+      if (!okName) { $('name').focus(); return showErr(FIELD_ERR.name); }
+      if (!okEmail) { $('email').focus(); return showErr(FIELD_ERR.email); }
 
       setBusy(true);
       elements.submit().then(function (r) {
