@@ -136,6 +136,7 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="css/nav.css">
 </head>
 <body class="bg-[#0f0d0b] text-[#d4cec6] font-body font-light leading-relaxed overflow-x-hidden antialiased selection:bg-[#c8935a] selection:text-[#0a0a0a]" style="max-width:100vw;">
 
@@ -154,8 +155,17 @@
   <ul class="nav-links" id="navLinks">
     <li><a href="about.html">About</a></li>
     <li><a href="letter.html">The Letter</a></li>
-    <li><a href="the-synthesis.html">The Synthesis</a></li>
     <li><a href="work-with-me.html">Work With Me</a></li>
+    <li><a href="the-synthesis.html">The Synthesis</a></li>
+    <li class="nav-group open current">
+      <button type="button" class="nav-group-toggle" aria-expanded="true" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))">The Deep End<span class="nav-group-mark" aria-hidden="true"></span></button>
+      <div class="nav-sub"><div class="nav-sub-inner">
+        <a href="framework.html">Vincere OS</a>
+        <a href="systems.html" class="active">Systems Library</a>
+        <a href="map.html">The Map</a>
+        <a href="deep-end/" class="nav-sub-all">All of The Deep End &rarr;</a>
+      </div></div>
+    </li>
     <li><a href="subscribe.html" class="nav-cta">Subscribe</a></li>
   </ul>
 </nav>

@@ -600,6 +600,65 @@
     margin-top: 32px;
   }
 
+  /* ═══ DEPTH — 3D layer (js/synthesis-3d.js) ═══ */
+  /* the CSS bars are the fallback; WebGL draws four threads resolving into one voice */
+  .gl .waveform { height: 150px; margin-bottom: 28px; }
+  .gl .wave-bar { visibility: hidden; }
+  .gl .hero::after { opacity: 0.45; }
+  .gl .episode-card { background: rgba(12,10,9,0.62); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+  .hero-left { text-shadow: 0 0 24px rgba(12,10,9,0.9); }
+
+  /* the sigma turns slowly in space */
+  .about-left { perspective: 900px; }
+  .about-number {
+    width: max-content;
+    color: rgba(200,147,90,0.13);
+    text-shadow: 0 0 60px rgba(200,147,90,0.18);
+    transform-origin: 50% 55%;
+    animation: sigmaTurn 11s ease-in-out infinite alternate;
+  }
+  @keyframes sigmaTurn {
+    from { transform: rotateY(-32deg) rotateX(6deg) translateZ(10px); }
+    to   { transform: rotateY(32deg) rotateX(-4deg) translateZ(10px); }
+  }
+
+  /* each theme carries the colour of its thread */
+  .theme-card { position: relative; --c: var(--amber); }
+  .theme-card:nth-child(1) { --c: #8fb0d3; }
+  .theme-card:nth-child(2) { --c: #c8935a; }
+  .theme-card:nth-child(3) { --c: #f1e9da; }
+  .theme-card:nth-child(4) { --c: #c47a5a; }
+  .theme-card::before {
+    content: ""; position: absolute; left: 32px; top: 0;
+    width: 28px; height: 2px; background: var(--c);
+    box-shadow: 0 0 14px var(--c);
+    transition: width 0.7s var(--ease-expo);
+  }
+  .theme-card:hover::before { width: calc(100% - 64px); }
+  .theme-icon { color: var(--c); transition: opacity 0.4s, text-shadow 0.4s, transform 0.6s var(--ease-expo); }
+  .theme-card:hover .theme-icon { opacity: 1; text-shadow: 0 0 22px var(--c); transform: translateZ(30px) scale(1.12); }
+  .theme-card:hover { box-shadow: 0 30px 70px rgba(0,0,0,0.55); z-index: 2; }
+
+  /* episodes lift toward you */
+  .episodes-list { perspective: 1400px; }
+  .episode-row { position: relative; transition: background 0.3s ease, transform 0.6s var(--ease-expo), box-shadow 0.5s; }
+  .episode-row::after {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+    background: var(--amber); transform: scaleY(0); transform-origin: 50% 100%;
+    transition: transform 0.5s var(--ease-expo);
+  }
+  .episode-row:hover { transform: translateZ(26px); box-shadow: 0 26px 60px rgba(0,0,0,0.55); z-index: 2; }
+  .episode-row:hover::after { transform: scaleY(1); }
+  .ep-num, .ep-name { transition: color 0.3s; }
+  .episode-row:hover .ep-num, .episode-row:hover .ep-name { color: var(--amber); }
+
+  .host-visual { box-shadow: 0 40px 90px rgba(0,0,0,0.5); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-number { animation: none; }
+    .episode-row:hover { transform: none; }
+  }
+
   /* MOBILE (layout only — nav/footer handled by canonical styles) */
   @media (max-width: 768px) {
     .hero { grid-template-columns: 1fr; min-height: auto; }
@@ -613,6 +672,8 @@
     .ep-duration { display: none; }
     .host-inner { grid-template-columns: 1fr; }
     .host-visual { max-width: 280px; }
+    .gl .waveform { height: 120px; }
+    .episode-row:hover { transform: none; }
   }
 </style>
   <script type="application/ld+json">
@@ -640,6 +701,7 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="css/nav.css">
 </head>
 <body>
 
@@ -656,8 +718,17 @@
   <ul class="nav-links" id="navLinks">
     <li><a href="about.html">About</a></li>
     <li><a href="letter.html">The Letter</a></li>
-    <li><a href="the-synthesis.html" class="active">The Synthesis</a></li>
     <li><a href="work-with-me.html">Work With Me</a></li>
+    <li><a href="the-synthesis.html" class="active">The Synthesis</a></li>
+    <li class="nav-group">
+      <button type="button" class="nav-group-toggle" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))">The Deep End<span class="nav-group-mark" aria-hidden="true"></span></button>
+      <div class="nav-sub"><div class="nav-sub-inner">
+        <a href="framework.html">Vincere OS</a>
+        <a href="systems.html">Systems Library</a>
+        <a href="map.html">The Map</a>
+        <a href="deep-end/" class="nav-sub-all">All of The Deep End &rarr;</a>
+      </div></div>
+    </li>
     <li><a href="subscribe.html" class="nav-cta">Subscribe</a></li>
   </ul>
 </nav>
@@ -680,7 +751,7 @@
   <div class="hero-right">
     <div class="waveform-container">
       <p class="waveform-label">Now Playing</p>
-      <div class="waveform">
+      <div class="waveform" id="synthWave" aria-hidden="true">
         <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
         <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
         <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
@@ -874,5 +945,6 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script type="module" src="js/synthesis-3d.js"></script>
 </body>
 </html>
