@@ -1090,7 +1090,7 @@ footer {
      HERO
      ═══════════════════════════════════════════════════════ -->
 <section class="hero">
-  <div class="hero-glyph"></div>
+  <div class="glyph-3d" id="heroGlyph" aria-hidden="true"><div class="hero-glyph"></div></div>
   <div class="hero-label">The framework underneath the letter, the coaching, and the systems</div>
   <h1 class="hero-title">VINCERE <span class="amber">OS</span></h1>
   <p class="hero-subtitle">Alignment creates power. The Vincere OS is the structure I built to rebuild myself — identity, regulation, daily structure, and the systems and leverage on top — drawn from theology, systems thinking, neuroscience, and twenty years of notebooks. What follows is the deep version, for the men who think in systems too.</p>
@@ -1189,7 +1189,9 @@ footer {
       <h2>The Vincere <span class="amber">Stack</span></h2>
       <p class="desc">Six interlocking layers — from root cause to output. Together with a <a href="systems.html" style="color:var(--amber);border-bottom:1px solid var(--amber-dim);">703-system component library</a> from 31 disciplines, this constitutes not merely a framework but a field.</p>
     </div>
-    <div>
+    <div class="stack-wrap">
+      <div class="stack-3d reveal" id="stack3d" aria-hidden="true"></div>
+      <div class="stack-rows">
       <div class="stack-row reveal" style="transition-delay: 0.05s">
         <div class="row-num">01</div>
         <div class="row-label">Root Cause</div>
@@ -1226,6 +1228,7 @@ footer {
         <h3>Higher-Order Coherence</h3>
         <div class="row-desc">Clarity, consistency, peace, and compounding power</div>
       </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1240,7 +1243,7 @@ footer {
       <h2>15 Points of <span class="amber">Transformation</span></h2>
       <p class="desc">The transformation lattice — organized into three planes of five, each within cognitive limits. Governed by a six-component state vector: identity coherence, emotional regulation, cognitive clarity, physiological energy, moral alignment, and relational coherence.</p>
     </div>
-    <div class="points-grid" id="pointsGrid"></div>
+    <div class="lattice" id="lattice"><div class="points-grid" id="pointsGrid"></div></div>
   </div>
 </section>
 
@@ -1255,78 +1258,12 @@ footer {
       <p class="desc" style="margin-left: auto; margin-right: auto;">Three nested feedback loops with explicit inter-loop governance and reconfiguration cascade dynamics. Loop 3 sets the reference signal. Loop 2 configures the environment. Loop 1 stabilizes state. When Loop 3 updates, the cascade ripples down.</p>
     </div>
     <div class="loops-visual reveal-scale">
-      <svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;">
-        <defs>
-          <!-- Amber gradient for inner arc -->
-          <linearGradient id="arcGradInner" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#6b4f2a" stop-opacity="0"/>
-            <stop offset="40%" stop-color="#c8935a" stop-opacity="1"/>
-            <stop offset="100%" stop-color="#c8935a" stop-opacity="0.3"/>
-          </linearGradient>
-          <linearGradient id="arcGradMid" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#2e2a22" stop-opacity="0"/>
-            <stop offset="40%" stop-color="#4a4640" stop-opacity="1"/>
-            <stop offset="100%" stop-color="#4a4640" stop-opacity="0.3"/>
-          </linearGradient>
-          <linearGradient id="arcGradOuter" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#161412" stop-opacity="0"/>
-            <stop offset="40%" stop-color="#2e2a22" stop-opacity="1"/>
-            <stop offset="100%" stop-color="#2e2a22" stop-opacity="0.3"/>
-          </linearGradient>
-        </defs>
-
-        <!-- ── LOOP 3 — outer arc, bottom half ── -->
-        <!-- Arc: cx=450, cy=0, r=310 → bottom semicircle visible in viewBox -->
-        <path d="M 140 0 A 310 310 0 0 1 760 0" fill="none" stroke="url(#arcGradOuter)" stroke-width="1" opacity="0.6"/>
-        <!-- tick at apex -->
-        <line x1="450" y1="-310" x2="450" y2="-295" stroke="#2e2a22" stroke-width="1" transform="translate(0,310)"/>
-        <!-- left end cap dot -->
-        <circle cx="140" cy="0" r="3" fill="#2e2a22"/>
-        <!-- right end cap dot -->
-        <circle cx="760" cy="0" r="3" fill="#2e2a22"/>
-        <!-- horizontal baseline -->
-        <line x1="80" y1="0" x2="820" y2="0" stroke="#161412" stroke-width="1" opacity="0.4"/>
-        <!-- label block — left -->
-        <text x="80" y="-18" fill="#4a4640" font-size="8" letter-spacing="0.22em" text-anchor="start">LOOP 03</text>
-        <text x="80" y="20" fill="#d4cec4" font-size="20" font-family="'Cormorant Garamond',serif" font-weight="300" font-style="italic" text-anchor="start">Consequence Feedback</text>
-        <text x="80" y="38" fill="#7a756d" font-size="8" letter-spacing="0.14em" text-anchor="start">MONTHS — YEARS</text>
-        <!-- right index -->
-        <text x="820" y="20" fill="#2e2a22" font-size="48" font-family="'Cormorant Garamond',serif" font-weight="300" opacity="0.25" text-anchor="end">3</text>
-
-        <!-- ── LOOP 2 — mid arc ── -->
-        <path d="M 250 80 A 200 200 0 0 1 650 80" fill="none" stroke="url(#arcGradMid)" stroke-width="1" opacity="0.8"/>
-        <circle cx="250" cy="80" r="3" fill="#4a4640"/>
-        <circle cx="650" cy="80" r="3" fill="#4a4640"/>
-        <line x1="190" y1="80" x2="710" y2="80" stroke="#232019" stroke-width="1" opacity="0.35"/>
-        <text x="190" y="62" fill="#4a4640" font-size="8" letter-spacing="0.22em">LOOP 02</text>
-        <text x="190" y="100" fill="#d4cec4" font-size="20" font-family="'Cormorant Garamond',serif" font-weight="300" font-style="italic">Structural Control</text>
-        <text x="190" y="118" fill="#7a756d" font-size="8" letter-spacing="0.14em">DAYS — WEEKS</text>
-        <text x="710" y="100" fill="#232019" font-size="48" font-family="'Cormorant Garamond',serif" font-weight="300" opacity="0.3" text-anchor="end">2</text>
-
-        <!-- ── LOOP 1 — inner arc, amber ── -->
-        <path d="M 340 170 A 110 110 0 0 1 560 170" fill="none" stroke="url(#arcGradInner)" stroke-width="1.5"/>
-        <circle cx="340" cy="170" r="3" fill="#c8935a"/>
-        <circle cx="560" cy="170" r="3" fill="#c8935a"/>
-        <!-- amber glow line -->
-        <line x1="290" y1="170" x2="610" y2="170" stroke="#6b4f2a" stroke-width="1" opacity="0.3"/>
-        <text x="290" y="152" fill="#c8935a" font-size="8" letter-spacing="0.22em">LOOP 01</text>
-        <text x="290" y="192" fill="#eae4d8" font-size="20" font-family="'Cormorant Garamond',serif" font-weight="300" font-style="italic">State Regulation</text>
-        <text x="290" y="210" fill="#7a756d" font-size="8" letter-spacing="0.14em">SECONDS — HOURS</text>
-        <text x="612" y="192" fill="#6b4f2a" font-size="48" font-family="'Cormorant Garamond',serif" font-weight="300" opacity="0.45" text-anchor="start">1</text>
-
-        <!-- ── cascade arrow — vertical center ── -->
-        <line x1="450" y1="30" x2="450" y2="145" stroke="#4a4640" stroke-width="1" stroke-dasharray="2 4" opacity="0.4"/>
-        <polygon points="450,152 446,142 454,142" fill="#4a4640" opacity="0.4"/>
-        <text x="458" y="95" fill="#4a4640" font-size="7" letter-spacing="0.18em" opacity="0.6">CASCADE</text>
-
-        <!-- ── bottom rule ── -->
-        <line x1="80" y1="260" x2="820" y2="260" stroke="#161412" stroke-width="1" opacity="0.5"/>
-        <text x="80" y="278" fill="#4a4640" font-size="7" letter-spacing="0.3em">VINCERE OS — CYBERNETIC CONTROL ARCHITECTURE</text>
-        <text x="820" y="278" fill="#4a4640" font-size="7" letter-spacing="0.15em" text-anchor="end">MVW © 2026</text>
-      </svg>
-      <!-- Mobile fallback -->
+      <div class="loops-stage" id="loopsStage" aria-hidden="true">
+        <span class="loops-caption">Vincere OS &mdash; Cybernetic Control Architecture</span>
+      </div>
+      <!-- Legend (and the whole figure when WebGL is unavailable) -->
       <div class="loops-mobile">
-        <div class="loop-card">
+        <div class="loop-card" data-loop="3">
           <div class="loop-card-num">3</div>
           <div>
             <svg class="loop-card-arc" viewBox="0 0 260 32" xmlns="http://www.w3.org/2000/svg">
@@ -1339,7 +1276,7 @@ footer {
             <div class="loop-card-time">Months — Years</div>
           </div>
         </div>
-        <div class="loop-card">
+        <div class="loop-card" data-loop="2">
           <div class="loop-card-num">2</div>
           <div>
             <svg class="loop-card-arc" viewBox="0 0 260 32" xmlns="http://www.w3.org/2000/svg">
@@ -1352,7 +1289,7 @@ footer {
             <div class="loop-card-time">Days — Weeks</div>
           </div>
         </div>
-        <div class="loop-card">
+        <div class="loop-card" data-loop="1">
           <div class="loop-card-num amber">1</div>
           <div>
             <svg class="loop-card-arc" viewBox="0 0 260 32" xmlns="http://www.w3.org/2000/svg">
@@ -1754,6 +1691,164 @@ footer {
   line-height: 1.65;
 }
 
+/* ═══════════════════════════════════════════════════════
+   DEPTH — 3D layer (js/framework-3d.js)
+   ═══════════════════════════════════════════════════════ */
+/* hero glyph: the CSS diamond is the fallback; WebGL draws the real one */
+.glyph-3d {
+  width: 230px; height: 230px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 30px; flex-shrink: 0;
+}
+.glyph-3d .hero-glyph { margin-bottom: 0; }
+.gl .glyph-3d .hero-glyph { visibility: hidden; }
+.hero { padding-top: 120px; }
+
+/* the stack, exploded */
+.stack-wrap {
+  display: grid;
+  grid-template-columns: minmax(300px, 420px) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+.stack-3d { position: relative; height: 500px; perspective: 1500px; perspective-origin: 50% 35%; }
+.stack-iso {
+  position: absolute; left: 50%; top: 61%;
+  width: 236px; height: 236px; margin: -118px 0 0 -118px;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(60deg + var(--rx, 0deg))) rotateZ(calc(45deg + var(--rz, 0deg)));
+  transition: transform 0.7s var(--ease-expo);
+}
+.plate {
+  position: absolute; inset: 0;
+  border: 1px solid rgba(200,147,90,0.55);
+  background: linear-gradient(135deg, rgba(200,147,90,calc(0.14 + var(--i) * 0.025)), rgba(200,147,90,0.03) 70%);
+  box-shadow: inset 0 0 44px rgba(200,147,90,0.09), 0 0 24px rgba(200,147,90,0.05);
+  transform: translateZ(calc(var(--i) * var(--gap, 0px) + var(--lift, 0px)));
+  opacity: 0;
+  transition: transform 1.2s var(--ease-expo), opacity 0.9s, background 0.45s, border-color 0.45s, box-shadow 0.45s;
+  transition-delay: calc(var(--i) * 90ms);
+  cursor: default;
+}
+.stack-3d.assembled { --gap: 46px; }
+.stack-3d.assembled .plate { opacity: 1; }
+.stack-3d.live .plate { transition-delay: 0s; transition-duration: 0.7s, 0.9s, 0.45s, 0.45s, 0.45s; }
+.plate b, .plate span {
+  position: absolute;
+  font-family: var(--font-mono); font-weight: 300;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--amber-dim);
+  transition: color 0.4s;
+}
+.plate b { left: 12px; bottom: 10px; font-size: 0.7rem; color: var(--amber); }
+.plate span { right: 12px; bottom: 11px; font-size: 0.54rem; }
+.plate.on {
+  border-color: var(--amber-glow);
+  background: linear-gradient(135deg, rgba(218,167,106,0.5), rgba(200,147,90,0.14) 70%);
+  box-shadow: 0 0 60px rgba(200,147,90,0.4), inset 0 0 36px rgba(218,167,106,0.22);
+}
+.plate.on b, .plate.on span { color: var(--white); }
+.stack-floor {
+  position: absolute; inset: -55%;
+  background: radial-gradient(closest-side, rgba(200,147,90,0.2), transparent 70%);
+  transform: translateZ(-46px);
+  opacity: 0; transition: opacity 1.4s 0.4s;
+}
+.stack-3d.assembled .stack-floor { opacity: 1; }
+.stack-spine {
+  position: absolute; left: 50%; top: 50%;
+  width: 2px; margin-left: -1px; height: 0;
+  transform-origin: 50% 0;
+  transform: translateZ(-30px) rotateX(90deg);
+  background: linear-gradient(to bottom, transparent, var(--amber-glow) 30%, var(--amber) 70%, transparent);
+  background-size: 100% 200%;
+  opacity: 0.75;
+  transition: height 1.4s var(--ease-expo) 0.3s;
+  animation: spineRise 3.2s linear infinite;
+}
+.stack-3d.assembled .stack-spine { height: 320px; }
+@keyframes spineRise { from { background-position: 0 100%; } to { background-position: 0 -100%; } }
+
+.stack-rows .stack-row {
+  grid-template-columns: 56px 104px minmax(0, 1fr);
+  row-gap: 4px; column-gap: 20px;
+  padding: 26px 14px 26px 10px;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+.stack-rows .stack-row .row-num, .stack-rows .stack-row .row-label { grid-row: 1 / span 2; }
+.stack-rows .stack-row .row-desc { display: block; grid-column: 3; text-align: left; }
+.stack-rows .stack-row.on { background: linear-gradient(90deg, rgba(200,147,90,0.07), transparent 80%); box-shadow: inset 2px 0 0 var(--amber); }
+.stack-rows .stack-row.on .row-num { color: var(--amber); }
+
+/* three loops: gyroscope + legend */
+.loops-visual {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 56px; align-items: center;
+  max-width: 1040px;
+}
+.loops-stage { position: relative; aspect-ratio: 1; width: 100%; max-width: 560px; justify-self: center; }
+.loops-caption {
+  position: absolute; left: 0; right: 0; bottom: -6px; text-align: center;
+  font-family: var(--font-mono); font-size: 0.5rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--ash);
+}
+.loops-visual .loops-mobile { display: flex; }
+.loops-visual .loop-card-arc { display: none; }
+.loop-card { padding: 28px 16px 28px 12px; transition: background 0.4s, box-shadow 0.4s; cursor: default; }
+.loop-card-num { transition: color 0.4s, text-shadow 0.4s; }
+.gl .loop-card:hover, .gl .loop-card.pulse { background: linear-gradient(90deg, rgba(200,147,90,0.06), transparent 80%); box-shadow: inset 2px 0 0 var(--amber-dim); }
+.gl .loop-card:hover .loop-card-num, .gl .loop-card.pulse .loop-card-num { color: var(--amber); text-shadow: 0 0 24px rgba(200,147,90,0.5); }
+.no-gl .loops-stage { display: none; }
+.no-gl .loops-visual { grid-template-columns: 1fr; max-width: 560px; }
+
+@media (min-width: 769px) {
+  /* 15 points: three planes of five, at three depths */
+  .fx3d .lattice { perspective: 1300px; }
+  .fx3d .points-grid {
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx, 7deg)) rotateY(var(--ry, -5deg));
+    transition: transform 0.6s var(--ease-expo);
+  }
+  .fx3d .point-cell.visible { transform: translateZ(var(--z, 0px)); box-shadow: 0 34px 50px -24px rgba(0,0,0,0.75); }
+  .fx3d .point-cell:nth-child(-n+5) { border-color: rgba(200,147,90,0.22); }
+  .fx3d .point-cell:nth-child(-n+5) .cell-num { color: var(--amber-dim); }
+  .fx3d .point-cell.visible:hover { transform: translateZ(calc(var(--z, 0px) + 50px)); box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 40px rgba(200,147,90,0.08); }
+
+  /* shame: each level sits deeper than the one before */
+  .fx3d .shame-levels { perspective: 1100px; perspective-origin: 50% 0%; gap: 30px; }
+  .fx3d .shame-row.visible { transition: transform 0.7s var(--ease-expo), opacity 0.9s var(--ease-expo), filter 0.5s, border-color 0.4s, background 0.4s; }
+  .fx3d .shame-row.visible:nth-child(2) { transform: translateZ(-28px); filter: brightness(0.94); }
+  .fx3d .shame-row.visible:nth-child(3) { transform: translateZ(-56px); filter: brightness(0.88); }
+  .fx3d .shame-row.visible:nth-child(4) { transform: translateZ(-84px); filter: brightness(0.82); }
+  .fx3d .shame-row.visible:hover { transform: translateZ(0); filter: none; }
+}
+
+.fw-arrow { animation: fwFlow 2.6s ease-in-out infinite; }
+.fw-arrow:nth-of-type(2) { animation-delay: 0.5s; }
+@keyframes fwFlow { 0%, 100% { opacity: 0.25; transform: translateX(-3px); } 50% { opacity: 0.9; transform: translateX(3px); } }
+
+@media (max-width: 960px) {
+  .stack-wrap { grid-template-columns: 1fr; gap: 8px; }
+  .stack-3d { height: 440px; }
+  .loops-visual { grid-template-columns: 1fr; gap: 28px; }
+  .loops-stage { max-width: 440px; }
+}
+@media (max-width: 768px) {
+  .glyph-3d { width: 160px; height: 160px; margin-bottom: 24px; }
+  .hero { padding-top: 110px; }
+  .stack-3d { height: 380px; }
+  .stack-iso { width: 190px; height: 190px; margin: -95px 0 0 -95px; }
+  .stack-3d.assembled { --gap: 38px; }
+  .stack-3d.assembled .stack-spine { height: 260px; }
+  .stack-rows .stack-row { grid-template-columns: 40px minmax(0, 1fr); padding: 22px 8px; }
+  .stack-rows .stack-row .row-desc { grid-column: 2; }
+  .fw-arrow { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack-spine, .fw-arrow { animation: none; }
+}
+
 /* ── RESPONSIVE ADDITIONS ── */
 @media (max-width: 768px) {
   .problem-nodes {
@@ -1879,6 +1974,7 @@ document.querySelectorAll('a, .level-card, .point-cell, .pattern-card, .proto-ca
 });
 
 </script>
+<script type="module" src="js/framework-3d.js"></script>
 
 </body>
 </html>

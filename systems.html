@@ -78,6 +78,33 @@
   .footer-links a:hover{color:#c8935a;}
   @media(max-width:600px){.site-footer{flex-direction:column;gap:20px;text-align:center;padding:32px 24px;}}
 
+  /* ── GALAXY HERO ── */
+  .galaxy-hero { min-height: calc(100vh - 66px); min-height: calc(100svh - 66px); overflow: hidden; }
+  .galaxy-stage { position: absolute; inset: 0; touch-action: pan-y; }
+  .galaxy-anchor { position: absolute; left: 0; right: 0; top: 44%; bottom: -10%; pointer-events: none; }
+  .galaxy-copy { z-index: 2; pointer-events: none; }
+  .galaxy-copy::before { content: ""; position: absolute; inset: -70px -110px -50px; z-index: -1; background: radial-gradient(closest-side, rgba(15,13,11,0.82) 35%, rgba(15,13,11,0) 100%); }
+  .galaxy-hint { position: absolute; left: 0; right: 0; bottom: 22px; z-index: 2; pointer-events: none; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6962; text-shadow: 0 0 12px #0f0d0b, 0 0 4px #0f0d0b; }
+  .gh-touch { display: none; }
+  @media (hover: none) { .gh-fine { display: none; } .gh-touch { display: inline; } }
+  .no-gl .galaxy-hint, .no-gl .galaxy-stage { display: none; }
+  .no-gl .galaxy-hero { min-height: 0; padding-bottom: 3rem; }
+  .star-tip { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 16px 11px; white-space: nowrap; background: rgba(22,20,18,0.78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(200,147,90,0.28); border-radius: 4px; box-shadow: 0 18px 50px rgba(0,0,0,0.55); opacity: 0; transition: opacity 0.35s; will-change: transform, opacity; }
+  .star-tip.on { opacity: 1; }
+  .star-tip.tappable { pointer-events: auto; cursor: pointer; }
+  .star-tip::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 12px; background: linear-gradient(#c8935a, transparent); }
+  .star-tip-name { font-family: "Cormorant Garamond", Georgia, serif; font-size: 19px; line-height: 1.2; color: #f5f1eb; }
+  .star-tip-meta { font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #8a6a3e; }
+  .star-tip-go { display: none; font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #c8935a; margin-top: 4px; }
+  .star-tip.tappable .star-tip-go { display: block; }
+  @media (max-width: 640px) { .star-tip { white-space: normal; max-width: 230px; text-align: center; } .galaxy-anchor { top: 52%; } }
+
+  /* rows fold up out of the page as they arrive */
+  .gl .system-row.reveal { transform: perspective(1100px) rotateX(-16deg) translateY(26px); transform-origin: 50% 0; }
+  .gl .system-row.reveal.active { transform: none; }
+  .system-row.row-flash { background: rgba(200,147,90,0.09); box-shadow: 0 0 0 1px rgba(200,147,90,0.35), 0 0 60px rgba(200,147,90,0.12); }
+  @media (prefers-reduced-motion: reduce) { .gl .system-row.reveal { transform: none; } }
+
   /* Accordion definitions */
   .system-row.has-def { cursor:pointer; }
   .def-panel { max-height:0; overflow:hidden; transition:max-height 0.4s cubic-bezier(0.16,1,0.3,1); font-family:'Outfit',sans-serif; font-size:13px; font-weight:300; color:#a09a90; line-height:1.65; }
@@ -133,17 +160,21 @@
   </ul>
 </nav>
 
-<!-- Hero -->
-<section class="flex flex-col justify-center items-center text-center px-6 pt-40 pb-12 relative">
-  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(200,147,90,0.06)_0%,transparent_70%)] pointer-events-none"></div>
-  <div class="font-mono text-xs tracking-widest uppercase text-[#8a6a3e] mb-8 reveal" style="transition-delay:200ms">Vincere OS &mdash; Master Systems List</div>
-  <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-extralight leading-[1.1] text-[#f5f1eb] mb-4 tracking-tight reveal" style="transition-delay:400ms">
-    Every system.<br><em class="text-[#c8935a] italic">Every discipline.</em>
-  </h1>
-  <p class="font-display text-lg md:text-xl lg:text-2xl font-extralight italic text-[#a09a94] max-w-2xl mb-12 reveal" style="transition-delay:600ms">
-    703 systems across 31 categories, organized by function &mdash; how each system decides, builds, forms, governs, or reveals.
-  </p>
-
+<!-- Hero — the library as a galaxy (js/systems-3d.js) -->
+<section class="galaxy-hero flex flex-col items-center text-center px-6 pt-32 md:pt-36 relative" id="galaxyHero">
+  <div class="galaxy-stage" id="galaxyStage" aria-hidden="true"></div>
+  <div class="galaxy-anchor" id="galaxyAnchor" aria-hidden="true"></div>
+  <div class="galaxy-copy relative">
+    <div class="font-mono text-xs tracking-widest uppercase text-[#8a6a3e] mb-8 reveal" style="transition-delay:200ms">Vincere OS &mdash; Master Systems List</div>
+    <h1 class="font-display text-5xl md:text-7xl lg:text-[5.4rem] font-extralight leading-[1.08] text-[#f5f1eb] mb-4 tracking-tight reveal" style="transition-delay:400ms">
+      Every system.<br><em class="text-[#c8935a] italic">Every discipline.</em>
+    </h1>
+    <p class="font-display text-lg md:text-xl lg:text-2xl font-extralight italic text-[#a09a94] max-w-2xl mx-auto reveal" style="transition-delay:600ms">
+      703 systems across 31 categories, organized by function &mdash; how each system decides, builds, forms, governs, or reveals.
+    </p>
+  </div>
+  <div class="star-tip" id="starTip" role="status"></div>
+  <div class="galaxy-hint font-mono reveal" style="transition-delay:1400ms">Each light is one system &bull; <span class="gh-fine">Hover to name it &bull; Click to open its entry</span><span class="gh-touch">Tap a light to name it</span></div>
 </section>
 
 <!-- Filter Bar -->
@@ -1081,6 +1112,7 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
 </script>
+<script type="module" src="js/systems-3d.js"></script>
 
 <footer class="site-footer">
   <div class="footer-left">© 2026 Matt Vincent Walker</div>
