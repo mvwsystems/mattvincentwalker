@@ -328,6 +328,183 @@
     .gate .form-error.visible { display: block; }
     .gate .form-privacy { font-family: var(--font-mono); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin: 16px 0 0; line-height: 1.8; }
     @media (max-width: 640px) { .gate { padding: 32px 20px; } .gate .form-row { grid-template-columns: 1fr; } }
+    /* ══ BREAK POINT FX — instrument, answer states, verdict locator ══
+       Behaviour lives in ../js/break-point-fx.js. Visual language from /architecture. */
+    .option-card:focus-visible, .scale-btn:focus-visible, .bpx-arch:focus-visible,
+    .quiz-nav .btn-primary:focus-visible, #gate-submit:focus-visible, .bp-hero .btn-primary:focus-visible {
+      outline: 1px solid var(--amber-glow); outline-offset: 3px;
+    }
+    .part-title[tabindex="-1"]:focus, .verdict-line[tabindex="-1"]:focus { outline: none; }
+    .scenario-block, .question-block { scroll-margin-top: 104px; }
+
+    /* answered: the chosen answer stays lit, the rest recede */
+    .option-card { position: relative; }
+    .option-card::before {
+      content: ''; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 2px;
+      background: var(--amber); transform: scaleY(0); transform-origin: 50% 0;
+      transition: transform 0.45s var(--ease-expo);
+    }
+    .option-card.selected::before { transform: scaleY(1); }
+    .option-card.selected { background: linear-gradient(90deg, rgba(200,147,90,0.10), var(--stone) 55%); border-color: var(--amber-dim); }
+    .option-card.selected .option-text { color: var(--white); }
+    .scenario-block.is-done .option-card:not(.selected) { opacity: 0.5; }
+    .scenario-block.is-done .option-card:not(.selected):hover,
+    .scenario-block.is-done .option-card:not(.selected):focus-visible { opacity: 1; }
+    .question-block.is-done .scale-btn:not(.selected) { opacity: 0.55; }
+    .question-block.is-done .scale-btn:not(.selected):hover,
+    .question-block.is-done .scale-btn:not(.selected):focus-visible { opacity: 1; }
+    .scenario-num, .q-num { transition: color 0.4s; }
+    .is-done > .scenario-num, .is-done > .q-num { color: var(--amber); }
+    .is-done > .scenario-num::after, .is-done > .q-num::after {
+      content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--amber); margin-left: 10px; vertical-align: 1px;
+    }
+    .scenario-block.unanswered .scenario-prompt { border-bottom-color: var(--amber-dim); }
+    .scenario-block.unanswered .scenario-num { color: var(--amber-glow); }
+
+    /* the instrument */
+    .bpx-hud {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+      background: linear-gradient(180deg, rgba(24,21,18,0.9), rgba(12,10,9,0.94));
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(74,70,64,0.55);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .bpx-hud[hidden] { display: none; }
+    .bpx-ticks { display: flex; gap: 2px; margin-top: -1px; }
+    .bpx-ticks i { flex: 1; height: 2px; background: rgba(74,70,64,0.5); transition: background 0.5s; }
+    .bpx-ticks i.gap { margin-left: 8px; }
+    .bpx-ticks i.on { background: var(--amber); }
+    .bpx-hud-row {
+      max-width: 1100px; margin: 0 auto; padding: 0 24px; height: 52px;
+      display: flex; align-items: center; gap: 20px;
+    }
+    .bpx-status, .bpx-count {
+      font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.24em; text-transform: uppercase;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .bpx-status { display: flex; align-items: center; gap: 10px; color: var(--amber); }
+    .bpx-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .bpx-trace { flex: 1; min-width: 0; height: 36px; display: block; }
+    .bpx-levels { display: flex; align-items: flex-end; gap: 3px; height: 24px; flex-shrink: 0; }
+    .bpx-levels[hidden] { display: none; }
+    .bpx-levels i { width: 4px; height: 6%; min-height: 2px; background: var(--ash); transition: height 0.5s var(--ease-expo), background 0.4s; }
+    .bpx-levels i.on { background: var(--amber); }
+    .bpx-count { color: var(--warm-gray); letter-spacing: 0.16em; }
+    .bpx-count b { font-weight: 400; color: var(--cream); font-size: 12px; }
+    .bpx-of { color: var(--muted); }
+    .bpx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 640px) {
+      .bpx-hud-row { padding: 0 16px; gap: 14px; height: 48px; }
+      .bpx-wide { display: none; }
+    }
+
+    /* verdict: the located pattern */
+    .bpx-panel {
+      margin: 0 0 8px; border: 1px solid rgba(192,57,43,0.4);
+      background: linear-gradient(180deg, rgba(24,21,18,0.82), rgba(12,10,9,0.82));
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    .bpx-panel-head { padding: 14px 18px; border-bottom: 1px solid rgba(74,70,64,0.4); }
+    .bpx-panel-title {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.24em; text-transform: uppercase;
+      color: #e0705c; line-height: 1.6;
+    }
+    .bpx-panel-title::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .bpx-locator { display: grid; grid-template-columns: 168px 1fr; gap: 12px 36px; align-items: center; padding: 26px 28px; }
+    .bpx-rings { width: 168px; height: 168px; }
+    .bpx-rings svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .bpx-rings .pm-ring { fill: none; stroke: var(--amber-dim); stroke-width: 1; opacity: 0.85; }
+    .bpx-rings .pm-ring.was { opacity: 0; }
+    .bpx-rings .pm-ring.brk { stroke: #c0392b; stroke-width: 1.5; opacity: 1; transform-origin: center; transform-box: fill-box; }
+    .bpx-rings .pm-orb { transform-origin: 0 0; }
+    .bpx-rings .pm-orb circle { fill: var(--amber-glow); }
+    .bpx-rings .pm-core { fill: var(--amber); }
+    .bpx-loops { list-style: none; margin: 0 0 20px; padding: 0; }
+    .bpx-loops li {
+      display: grid; grid-template-columns: 74px 1fr auto; gap: 12px; align-items: baseline;
+      padding: 11px 0; border-top: 1px solid rgba(74,70,64,0.4);
+      font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--warm-gray);
+    }
+    .bpx-loops li:last-child { border-bottom: 1px solid rgba(74,70,64,0.4); }
+    .bpx-loops .bl-num { color: var(--amber-dim); }
+    .bpx-loops .bl-name { color: var(--cream); }
+    .bpx-loops .bl-name em { font-style: normal; color: var(--muted); margin-left: 8px; }
+    .bpx-loops .bl-state { color: var(--muted); }
+    .bpx-loops li.brk .bl-num, .bpx-loops li.brk .bl-state { color: #e0705c; }
+    .bpx-arch {
+      display: inline-block; padding: 0 0 3px; border-bottom: 1px solid rgba(74,70,64,0.8);
+      font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--warm-gray); transition: color 0.3s, border-color 0.3s;
+    }
+    .bpx-arch::after { content: ' \2197'; }
+    .bpx-arch:hover, .bpx-arch:focus-visible { color: var(--amber); border-color: var(--amber); }
+    .bpx-readout { padding: 18px 28px 22px; border-top: 1px solid rgba(74,70,64,0.4); }
+    .bpx-readout-label {
+      font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 14px;
+    }
+    .bpx-channels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 24px; }
+    .bpx-channels li {
+      display: grid; grid-template-columns: 1fr auto; gap: 8px 10px; align-items: baseline;
+      font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--warm-gray);
+    }
+    .bpx-channels .bc-bar { grid-column: 1 / -1; grid-row: 2; height: 3px; background: rgba(74,70,64,0.5); overflow: hidden; }
+    .bpx-channels .bc-bar i { display: block; height: 100%; width: var(--w); background: var(--amber-dim); }
+    .bpx-channels .bc-n { color: var(--light); letter-spacing: 0.08em; }
+    .bpx-channels .is-second .bc-bar i { background: var(--amber); }
+    .bpx-channels .is-primary .bc-name { color: var(--amber-glow); }
+    .bpx-channels .is-primary .bc-bar i { background: var(--amber-glow); }
+    @media (max-width: 640px) {
+      .bpx-locator { grid-template-columns: 1fr; justify-items: center; padding: 24px 20px; }
+      .bpx-rings { width: 148px; height: 148px; }
+      .bpx-loc-body { width: 100%; }
+      .bpx-loops li { grid-template-columns: 62px 1fr auto; gap: 8px; letter-spacing: 0.14em; }
+      .bpx-readout { padding: 18px 20px 22px; }
+      .bpx-channels { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 380px) { .bpx-loops .bl-name em { display: none; } }
+
+    /* motion: everything above is the resting state; this only adds movement */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes bpxPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.7); } }
+      @keyframes bpxTurn { to { transform: rotate(360deg); } }
+      @keyframes bpxFlicker { 0%, 100% { opacity: 1; } 42% { opacity: 0.25; } 46% { opacity: 1; } 71% { opacity: 0.4; } 74% { opacity: 1; } }
+      @keyframes bpxFade { from { opacity: 0; } }
+      @keyframes bpxUp { from { opacity: 0; transform: translateY(14px); } }
+      @keyframes bpxRing { from { opacity: 0; transform: scale(0.82); } }
+      @keyframes bpxWas { 0%, 99% { opacity: 0.85; } 100% { opacity: 0; } }
+      @keyframes bpxBreak { 0% { opacity: 0; } 12% { opacity: 1; } 24% { opacity: 0.2; } 40% { opacity: 1; } 100% { opacity: 1; } }
+      @keyframes bpxGrow { from { width: 0; } }
+      @keyframes bpxSet { 0% { transform: scale(0.985); } 100% { transform: none; } }
+
+      .bpx-dot, .bpx-panel-title::before { animation: bpxPulse 2.5s ease-in-out infinite; }
+      .option-card.selected, .scale-btn.selected { animation: bpxSet 0.35s var(--ease-expo); }
+      .option-card, .scale-btn { transition: all 0.2s var(--ease-quart), opacity 0.5s ease 0.15s; }
+      .quiz-wrap.bpx-enter > * { animation: bpxFade 0.7s ease both; }
+      .bpx-rings .pm-orb { animation: bpxTurn var(--t, 6s) linear infinite; }
+      .bpx-rings .pm-ring.brk { animation: bpxFlicker 2.6s steps(1, end) infinite, bpxTurn 22s linear infinite; animation-delay: var(--d, 0s), 0s; }
+
+      /* the reveal: headline, then the rings assemble, then the broken loop gives way */
+      .bpx-reveal > .verdict-eyebrow { animation: bpxFade 0.8s ease both; }
+      .bpx-reveal > .verdict-line { animation: bpxUp 1s var(--ease-expo) 0.15s both; }
+      .bpx-reveal > .bpx-panel { animation: bpxFade 0.9s ease 0.5s both; }
+      .bpx-reveal .bpx-ring-g { transform-origin: center; transform-box: fill-box; animation: bpxRing 0.9s var(--ease-expo) calc(0.55s + var(--i) * 0.22s) both; }
+      .bpx-reveal .pm-ring.was { animation: bpxWas 1.9s linear both; }
+      .bpx-reveal .pm-ring.brk { animation: bpxBreak 0.9s steps(1, end) 1.9s both, bpxFlicker 2.6s steps(1, end) 2.8s infinite, bpxTurn 22s linear 1.9s infinite; }
+      .bpx-reveal .bpx-panel-title { animation: bpxFade 0.5s ease 1.9s both; }
+      .bpx-reveal .bpx-loops li { animation: bpxFade 0.7s ease calc(0.7s + var(--i) * 0.2s) both; }
+      .bpx-reveal .bpx-loops .bl-state { animation: bpxFade 0.4s ease 2s both; }
+      .bpx-reveal .bpx-arch { animation: bpxFade 0.8s ease 2.3s both; }
+      .bpx-reveal .bpx-readout { animation: bpxFade 0.8s ease 2.1s both; }
+      .bpx-reveal .bc-bar i { animation: bpxGrow 1.1s var(--ease-expo) calc(2.2s + var(--i) * 0.1s) both; }
+      .bpx-reveal > .verdict-block { animation: bpxUp 0.9s var(--ease-expo) 1.1s both; }
+      .bpx-reveal > .verdict-block ~ .verdict-block { animation-delay: 1.3s; }
+      .bpx-reveal > .gate { animation: bpxFade 0.9s ease 1.5s both; }
+    }
   </style>
 
   <link rel="stylesheet" href="../css/nav.css">
@@ -644,6 +821,8 @@ async function submitGate(e) {
   }
 }
 </script>
+<script src="../js/break-point-fx.js"></script>
 <script src="../js/main.js"></script>
+<script type="module" src="../js/site-3d.js"></script>
 </body>
 </html>

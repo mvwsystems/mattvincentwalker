@@ -973,6 +973,12 @@ function patterns(api) {
       stage.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' });
     });
   });
+
+  /* arriving from a Break Point result: /architecture?pattern=runner|fixer|fader|fighter */
+  const want = (new URLSearchParams(location.search).get('pattern') || '').toLowerCase();
+  const row = want && $$('.pattern-row').find((r) => (r.dataset.pattern || '').toLowerCase().endsWith(want));
+  const go = row && $('.pr-locate', row);
+  if (go && api) setTimeout(() => go.click(), 900);
 }
 
 /* ── 6. MOBILE: swipe the node cards, the field follows ────── */

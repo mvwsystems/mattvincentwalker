@@ -45,8 +45,6 @@
   .track-legend { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
   /* steps */
   .stepnav { display: flex; gap: 6px; margin-bottom: 28px; }
-  .stepnav span { flex: 1; height: 2px; background: var(--stone-light); }
-  .stepnav span.on { background: var(--amber); }
   .step { display: none; } .step.active { display: block; }
   .step-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
   .step-num { font-family: var(--font-mono); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--amber-dim); }
@@ -98,6 +96,162 @@
   @media (max-width: 640px) { .wrap { padding: 100px 20px 64px; } .bar { grid-template-columns: 96px 1fr 24px; } .gate { padding: 28px 20px; } .gate .row { grid-template-columns: 1fr; } }
   @media print { nav, footer, .nav, .actions, .stepnav, .cta, .prompt .ghost { display: none !important; } body { background: #fff; color: #000; } .wrap { padding-top: 24px; } .fs-hero { border-color: #000; } }
   @media (prefers-reduced-motion: no-preference) { .tick.now { animation: pulse 1.6s ease-in-out 2; } @keyframes pulse { 50% { opacity: .35; } } }
+
+  /* ── THE INSTRUMENT LAYER: radar, step rail, countdown ── */
+  body { overflow-x: clip; } /* html still hides sideways overflow; clip lets position: sticky work */
+  .fs-eyebrow--live { display: flex; align-items: center; gap: 10px; }
+  .fs-eyebrow--live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); flex: none; }
+  .days { font-variant-numeric: tabular-nums; }
+
+  /* countdown track: one tick per week left, grouped by phase */
+  .tick { position: relative; transform-origin: 50% 100%; }
+  .tick b { position: absolute; left: 6px; top: 5px; font: 400 9px/1 var(--font-mono); letter-spacing: 1px; color: var(--muted); }
+  .tick.now b { color: var(--black); }
+  .tick.hol { background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgba(12,10,9,0.5) 5px 6px); }
+  .fs-phases { display: grid; gap: 4px; margin: 0 0 10px; }
+  .fs-phases span { border-top: 1px solid var(--amber-dim); padding-top: 7px; font: 400 9px/1.2 var(--font-mono); letter-spacing: 2px; text-transform: uppercase; color: var(--amber-dim); white-space: nowrap; overflow: hidden; text-overflow: clip; }
+
+  /* step rail */
+  ol.stepnav { list-style: none; padding: 0; margin: 0 0 30px; gap: 6px; }
+  .stepnav li { flex: 1 1 0; min-width: 0; }
+  .stepnav button { display: block; width: 100%; background: none; border: 0; padding: 12px 0 4px; text-align: left; position: relative; cursor: default; color: var(--ash); font: 400 9px/1.3 var(--font-mono); letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+  .stepnav button::before, .stepnav button::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--stone-light); }
+  .stepnav button::after { background: var(--amber); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.7s var(--ease-expo); }
+  .stepnav li.on button::after { transform: scaleX(1); }
+  .stepnav li.on button { color: var(--amber-dim); }
+  .stepnav li.cur button { color: var(--cream); }
+  .stepnav button i { font-style: normal; margin-right: 8px; color: inherit; }
+  .stepnav li.cur button i { color: var(--amber); }
+  .stepnav button:not(:disabled) { cursor: pointer; }
+  .stepnav button:not(:disabled):hover { color: var(--white); }
+  .stepnav button:focus-visible, .ghost:focus-visible, .fs-range:focus-visible { outline: 1px solid var(--amber-glow); outline-offset: 3px; }
+  .fs-h2:focus { outline: none; }
+
+  /* instrument panel around the six areas */
+  .fs-inst { border: 1px solid var(--stone-light); background: linear-gradient(180deg, rgba(24,21,18,0.82), rgba(12,10,9,0.82)); margin: 22px 0 8px; }
+  .fs-inst-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 18px; border-bottom: 1px solid var(--stone); font: 400 9.5px/1.2 var(--font-mono); letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+  .fs-inst-title { display: flex; align-items: center; gap: 10px; color: var(--amber); }
+  .fs-inst-title::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+  .fs-inst-body { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: start; }
+  .fs-inst-scope { position: sticky; top: 96px; padding: 22px 18px 20px; }
+  .fs-inst-scope .fs-radar--mini { display: none; }
+  .fs-reads { display: grid; grid-template-columns: auto 1fr; gap: 0 22px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--stone); }
+  .fs-reads dt { font: 400 9px/1.2 var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .fs-reads dd { margin: 0; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.05; color: var(--cream); font-variant-numeric: tabular-nums; }
+  .fs-reads dd small { font: 400 9px/1 var(--font-mono); letter-spacing: 0.16em; color: var(--muted); margin-left: 6px; }
+  .fs-reads > div { min-width: 0; }
+  .fs-reads .is-leak dd { color: #e0705c; }
+  #areas { border-left: 1px solid var(--stone); min-width: 0; }
+  .fs-inst .area { background: none; border: 0; border-bottom: 1px solid var(--stone); margin: 0; padding: 16px 18px 12px; position: relative; transition: background 0.5s; }
+  .fs-inst .area:last-child { border-bottom: 0; }
+  .fs-inst .area::before { content: ''; position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: #c0392b; transform: scaleY(0); transform-origin: 50% 0; transition: transform 0.5s var(--ease-expo); }
+  .fs-inst .area.is-leak { background: rgba(192,57,43,0.05); }
+  .fs-inst .area.is-leak::before { transform: scaleY(1); }
+  .area-score { font-variant-numeric: tabular-nums; line-height: 1; transition: color 0.4s; }
+  .area.is-leak .area-score { color: #e0705c; }
+  .fs-leak-tag { display: none; font: 400 9px/1 var(--font-mono); font-style: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #e0705c; margin-left: 12px; vertical-align: 3px; }
+  .area.is-leak .fs-leak-tag { display: inline; }
+
+  /* the slider */
+  input[type=range].fs-range { -webkit-appearance: none; appearance: none; display: block; background: transparent; height: 32px; margin: 0; cursor: pointer; --f: 0.444; }
+  .fs-range::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, var(--amber) calc(9px + (100% - 18px) * var(--f)), var(--stone-light) calc(9px + (100% - 18px) * var(--f))); }
+  .fs-range::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -8px; border-radius: 50%; background: var(--black-warm); border: 1px solid var(--amber); box-shadow: inset 0 0 0 4px var(--black-warm), inset 0 0 0 9px var(--amber); transition: box-shadow 0.3s, transform 0.3s var(--ease-expo); }
+  .fs-range:hover::-webkit-slider-thumb, .fs-range:active::-webkit-slider-thumb { box-shadow: inset 0 0 0 3px var(--black-warm), inset 0 0 0 9px var(--amber-glow), 0 0 0 6px rgba(200,147,90,0.12); }
+  .fs-range::-moz-range-track { height: 2px; background: var(--stone-light); }
+  .fs-range::-moz-range-progress { height: 2px; background: var(--amber); }
+  .fs-range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--amber); border: 4px solid var(--black-warm); outline: 1px solid var(--amber); }
+  .area.is-leak .fs-range::-webkit-slider-runnable-track { background: linear-gradient(90deg, #c0392b calc(9px + (100% - 18px) * var(--f)), var(--stone-light) calc(9px + (100% - 18px) * var(--f))); }
+  .area.is-leak .fs-range::-webkit-slider-thumb { border-color: #c0392b; box-shadow: inset 0 0 0 4px var(--black-warm), inset 0 0 0 9px #c0392b; }
+  .area.is-leak .fs-range::-moz-range-progress { background: #c0392b; }
+  .fs-ticks { display: flex; justify-content: space-between; padding: 0 8px; margin-top: -6px; pointer-events: none; }
+  .fs-ticks i { width: 1px; height: 4px; background: var(--ash); }
+
+  /* the radar */
+  .fs-radar { position: relative; padding: 24px 66px; }
+  .fs-radar-plot { position: relative; }
+  .fs-radar svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .fs-rg-ring { fill: none; stroke: var(--stone-light); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .fs-rg-ring.outer { stroke: var(--ash); }
+  .fs-rg-axis { stroke: var(--stone-light); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .fs-rg-shape { transform-origin: 0 0; }
+  .fs-rg-poly { fill: rgba(200,147,90,0.16); stroke: var(--amber-glow); stroke-width: 1.4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .fs-rg-dot { fill: var(--amber-glow); }
+  .fs-rg-leakline { stroke: #c0392b; stroke-width: 1.4; vector-effect: non-scaling-stroke; opacity: 0; transition: opacity 0.4s; }
+  .fs-rg-leakdot { fill: #c0392b; opacity: 0; transition: opacity 0.4s; }
+  .fs-rg-leakring { fill: none; stroke: #c0392b; stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .fs-radar.has-leak .fs-rg-leakline, .fs-radar.has-leak .fs-rg-leakdot { opacity: 1; }
+  .fs-rl { position: absolute; white-space: nowrap; font: 400 9.5px/1.2 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--warm-gray); transition: color 0.4s; }
+  .fs-rl b { font-weight: 400; color: var(--amber); margin-left: 7px; font-variant-numeric: tabular-nums; transition: color 0.4s; }
+  .fs-rl.is-leak, .fs-rl.is-leak b { color: #e0705c; }
+  .fs-radar--mini { padding: 0; width: 92px; flex: none; }
+
+  /* focus step: the leak, located */
+  .fs-leak { display: flex; align-items: center; gap: 22px; border-left: 1px solid #c0392b; background: var(--charcoal); padding: 16px 20px; margin: 18px 0; }
+  .fs-leak .callout { border: 0; background: none; padding: 0; margin: 0; flex: 1; min-width: 0; }
+
+  /* results: score and radar as one readout */
+  .fs-readout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 8px 28px; align-items: center; margin: 4px 0 6px; }
+  .fs-readout .fs-radar { padding: 26px 84px; }
+  .bar i em { transform-origin: 0 50%; }
+  .bar.leak i em { background: #c0392b; }
+  .bar.leak span:last-child { color: #e0705c; }
+  .callout.is-leak { border-left-color: #c0392b; }
+
+  @media (min-width: 1020px) {
+    .fs-inst { margin-left: -84px; margin-right: -84px; }
+    .fs-inst-body { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .fs-inst-body { display: block; }
+    .fs-inst-scope { top: 68px; z-index: 30; isolation: isolate; display: flex; align-items: center; gap: 18px; padding: 12px 16px; background: #13110f; border-bottom: 1px solid var(--stone-light); }
+    .fs-inst-scope .fs-radar--full { display: none; }
+    .fs-inst-scope .fs-radar--mini { display: block; width: 84px; }
+    .fs-reads { margin: 0; padding: 0; border: 0; flex: 1; min-width: 0; }
+    .fs-reads dd { font-size: 1.3rem; }
+    #areas { border-left: 0; }
+    .fs-inst .area::before { left: 0; }
+    input[type=range].fs-range { height: 40px; }
+    .fs-ticks { margin-top: -10px; }
+    .fs-readout { grid-template-columns: 1fr; }
+    .fs-readout .fs-radar { max-width: 400px; width: 100%; margin: 0 auto; }
+  }
+  @media (max-width: 640px) {
+    .stepnav button span { display: none; }
+    .stepnav li.cur { flex-grow: 3.2; }
+    .stepnav li.cur button span { display: inline; }
+    .fs-leak { gap: 16px; padding: 14px 16px; }
+    .fs-leak .fs-radar--mini { width: 72px; }
+  }
+  @media (max-width: 400px) {
+    .fs-readout .fs-radar { padding: 24px 72px; }
+    .fs-rl { font-size: 9px; letter-spacing: 0.08em; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fs-eyebrow--live::before, .fs-inst-title::before { animation: fsStatus 2.5s ease-in-out infinite; }
+    @keyframes fsStatus { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.7); } }
+    .track.fs-in .tick { animation: fsTick 0.7s var(--ease-expo) both; animation-delay: calc(var(--i, 0) * 28ms + 0.2s); }
+    .track.fs-in .tick.now { animation: fsTick 0.7s var(--ease-expo) both, pulse 1.6s ease-in-out 0.9s 2; }
+    @keyframes fsTick { from { transform: scaleY(0); opacity: 0; } }
+    .step.active { animation: fsStepIn 0.6s var(--ease-expo) both; }
+    .wrap[data-dir="back"] .step.active { animation-name: fsStepBack; }
+    @keyframes fsStepIn { from { opacity: 0; transform: translateY(14px); } }
+    @keyframes fsStepBack { from { opacity: 0; transform: translateY(-10px); } }
+    .fs-rg-shape { animation: fsGrow 0.9s var(--ease-expo) both; }
+    @keyframes fsGrow { from { transform: scale(0.2); opacity: 0; } }
+    .fs-radar.has-leak .fs-rg-leakring { animation: fsLeak 2.6s ease-out infinite; }
+    @keyframes fsLeak { 0% { transform: scale(1); opacity: 0.9; } 70%, 100% { transform: scale(3.2); opacity: 0; } }
+    .bars .bar i em { animation: fsBar 0.9s var(--ease-expo) both; animation-delay: calc(var(--i, 0) * 70ms + 0.15s); }
+    @keyframes fsBar { from { transform: scaleX(0); } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stepnav button::after, .fs-inst .area::before { transition: none; }
+  }
+  @media print {
+    .fs-rl, .fs-rl b { color: #000 !important; }
+    .fs-rg-ring, .fs-rg-axis { stroke: #999; }
+    .fs-rg-poly { stroke: #000; fill: rgba(0,0,0,0.08); }
+    .fs-rg-dot { fill: #000; }
+  }
 </style>
   <link rel="stylesheet" href="../css/nav.css">
 </head>
@@ -134,23 +288,43 @@
 <div class="wrap">
 
 <header class="fs-hero">
-  <div class="fs-eyebrow">Vincere &middot; Finish Strong</div>
+  <div class="fs-eyebrow fs-eyebrow--live">Vincere &middot; Finish Strong</div>
   <div class="days" id="days">0</div>
   <div class="days-label" id="daysLabel">days left in the year</div>
-  <div class="track" id="track"></div>
+  <div class="track" id="track" role="img"></div>
+  <div class="fs-phases" id="fsPhases" aria-hidden="true"></div>
   <div class="track-legend"><span id="wkStart">Day 1</span><span id="wkEnd">Dec 31</span></div>
   <h1 class="fs-title">Finish Strong.</h1>
   <p class="lede">Most men do not fall. They drift. This is a ninety-minute plan to close out the year with order: score yourself, pick one goal, and leave with a 90-day plan broken into weekly targets.</p>
   <div class="motto">Renatus Vincere &middot; Reborn to overcome</div>
 </header>
 
-<div class="stepnav" id="stepnav"><span></span><span></span><span></span><span></span><span></span></div>
+<ol class="stepnav" id="stepnav" aria-label="Steps">
+  <li><button type="button" data-go="0"><i>01</i><span>Assess</span></button></li>
+  <li><button type="button" data-go="1"><i>02</i><span>Focus</span></button></li>
+  <li><button type="button" data-go="2"><i>03</i><span>Plan</span></button></li>
+  <li><button type="button" data-go="3"><i>04</i><span>Rhythm</span></button></li>
+  <li><button type="button" data-go="4"><i>05</i><span>Your plan</span></button></li>
+</ol>
 
 <!-- Step 1 -->
 <section class="step active" data-step="0">
   <div class="step-head"><span class="step-num">Step 1</span><h2 class="fs-h2">Assess</h2><span class="step-time">20 min</span></div>
   <p>Score each area from 1 (broken) to 10 (dialed in). Go with your gut, not your intentions.</p>
-  <div id="areas"></div>
+  <div class="fs-inst">
+    <div class="fs-inst-head"><span class="fs-inst-title">Six areas</span><span>Scale 1&ndash;10</span></div>
+    <div class="fs-inst-body">
+      <div class="fs-inst-scope">
+        <div class="fs-radar fs-radar--full" id="fsRadar"></div>
+        <div class="fs-radar fs-radar--mini" id="fsRadarMini"></div>
+        <dl class="fs-reads" aria-live="polite">
+          <div><dt>Total</dt><dd><span id="fsTotal">30</span><small>/ 60</small></dd></div>
+          <div id="fsLeakRead"><dt>The leak</dt><dd id="fsLeakName">&mdash;</dd></div>
+        </dl>
+      </div>
+      <div id="areas"></div>
+    </div>
+  </div>
   <h3 class="fs-h3">Three honest questions</h3>
   <label for="q1">What am I proudest of this year?</label><input type="text" id="q1">
   <label for="q2">What am I avoiding that I know I need to deal with?</label><input type="text" id="q2">
@@ -160,7 +334,7 @@
 <!-- Step 2 -->
 <section class="step" data-step="1">
   <div class="step-head"><span class="step-num">Step 2</span><h2 class="fs-h2">Focus</h2><span class="step-time">15 min</span></div>
-  <div class="callout" id="leakCallout"></div>
+  <div class="fs-leak"><div class="fs-radar fs-radar--mini" id="fsRadarLeak"></div><div class="callout" id="leakCallout"></div></div>
   <label for="goal">By December 31, I will&hellip;</label>
   <input type="text" id="goal" placeholder="Sign $30K in new work &middot; Be home for dinner four nights a week &middot; Finish the thing I keep not finishing">
   <div class="hint" id="goalIdeas"></div>
@@ -173,9 +347,9 @@
   <label for="why">Why it matters (one sentence)</label><input type="text" id="why">
   <h3 class="fs-h3">What I&rsquo;m stopping until January 1</h3>
   <p class="hint">Low-margin jobs. Late-night scrolling. Meetings with no outcome. Chasing every lead. Admin a tool could handle. Saying yes to things you resent.</p>
-  <input type="text" id="stop1" placeholder="Stop #1"><br><br>
-  <input type="text" id="stop2" placeholder="Stop #2"><br><br>
-  <input type="text" id="stop3" placeholder="Stop #3">
+  <input type="text" id="stop1" placeholder="Stop #1" aria-label="Stop #1"><br><br>
+  <input type="text" id="stop2" placeholder="Stop #2" aria-label="Stop #2"><br><br>
+  <input type="text" id="stop3" placeholder="Stop #3" aria-label="Stop #3">
 </section>
 
 <!-- Step 3 -->
@@ -190,7 +364,7 @@
   <div class="tbl"><table><thead><tr><th>Week</th><th>Starts</th><th>Target</th></tr></thead><tbody id="weeks"></tbody></table></div>
   <h3 class="fs-h3">Obstacles</h3>
   <label for="ob1">If this happens&hellip; I will&hellip;</label><input type="text" id="ob1" placeholder="If a big job slips, I'll call 5 past customers that day">
-  <br><br><input type="text" id="ob2" placeholder="If I lose a week, I'll cut the next target in half, not skip it">
+  <br><br><input type="text" id="ob2" aria-label="Second obstacle: if this happens, I will" placeholder="If I lose a week, I'll cut the next target in half, not skip it">
 </section>
 
 <!-- Step 4 -->
@@ -275,15 +449,78 @@ function holiday(d){ const e=new Date(d); e.setDate(e.getDate()+6);
   if(tg>=d && tg<=e) return "Thanksgiving"; if(xm>=d && xm<=e) return "Christmas"; return ""; }
 
 // Hero
+const RM = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : {matches:false};
 $("days").textContent = daysLeft;
+if(!RM.matches && daysLeft>0){ // the number runs down to today
+  const from = Math.min(365, daysLeft + 45), t0 = performance.now(), dur = 1300;
+  $("days").textContent = from;
+  (function run(now){ const p = Math.min(1,(now-t0)/dur), e = 1-Math.pow(1-p,4);
+    $("days").textContent = Math.round(from - (from-daysLeft)*e); if(p<1) requestAnimationFrame(run); })(t0);
+}
 $("daysLabel").textContent = (daysLeft===1?"day":"days")+" left in "+yr+". Your "+N+"-day sprint starts today.";
 const track = $("track");
 track.style.gridTemplateColumns = "repeat("+weeksN+",1fr)";
-for(let i=0;i<weeksN;i++){const t=document.createElement("div");t.className="tick "+(i===0?"now":"left");t.title="Week "+(i+1)+" · "+fmt(weeks[i]);track.appendChild(t);}
+for(let i=0;i<weeksN;i++){const t=document.createElement("div");const h=holiday(weeks[i]);t.className="tick "+(i===0?"now":"left")+(h?" hol":"");t.style.setProperty("--i",i);t.title="Week "+(i+1)+" · "+fmt(weeks[i])+(h?" · "+h:"");if(weeksN<=16)t.innerHTML="<b>"+(i+1)+"</b>";track.appendChild(t);}
+track.setAttribute("aria-label", weeksN+(weeksN===1?" week":" weeks")+" left in "+yr+", this week first");
+track.classList.add("fs-in");
+{ const ph=$("fsPhases"), counts=[0,0,0]; for(let i=0;i<weeksN;i++) counts[phaseOf(i)]++;
+  ph.style.gridTemplateColumns="repeat("+weeksN+",1fr)";
+  ph.innerHTML=counts.map((c,i)=>c?`<span style="grid-column:span ${c}">${PH[i]}</span>`:"").join(""); }
 
 // Areas
-$("areas").innerHTML = AREAS.map(a=>`<div class="area"><div class="area-top"><span class="area-name">${a.n}</span><span class="area-score" id="s_${a.k}">5</span></div><div class="area-q">${a.q}</div><input type="range" min="1" max="10" value="5" id="r_${a.k}" aria-label="${a.n} score"></div>`).join("");
-AREAS.forEach(a=>$("r_"+a.k).addEventListener("input",e=>{state.scores[a.k]=+e.target.value;$("s_"+a.k).textContent=e.target.value;save();}));
+$("areas").innerHTML = AREAS.map(a=>`<div class="area" id="a_${a.k}"><div class="area-top"><span class="area-name">${a.n}<em class="fs-leak-tag">Leak</em></span><span class="area-score" id="s_${a.k}">5</span></div><div class="area-q">${a.q}</div><input class="fs-range" type="range" min="1" max="10" value="5" id="r_${a.k}" aria-label="${a.n} score"><div class="fs-ticks" aria-hidden="true">${"<i></i>".repeat(10)}</div></div>`).join("");
+AREAS.forEach(a=>$("r_"+a.k).addEventListener("input",e=>{state.scores[a.k]=+e.target.value;$("s_"+a.k).textContent=e.target.value;syncAreas();save();}));
+
+// Radar: one drawing, shown in the assess step, the leak callout and the results
+const SHORT = a => a.n.split(" and ")[0];
+const RAD = 92, ANG = i => (-90 + i*60) * Math.PI/180;
+const disp = AREAS.map(a=>state.scores[a.k]);
+let radars = [], radarRaf = 0;
+const leakIdx = () => AREAS.indexOf(leak());
+const allEqual = () => AREAS.every(a=>state.scores[a.k]===state.scores[AREAS[0].k]);
+function makeRadar(host, opt){
+  if(!host) return null;
+  const pt = (i,val) => [Math.cos(ANG(i))*RAD*val/10, Math.sin(ANG(i))*RAD*val/10];
+  const f = n => n.toFixed(2);
+  const rings = [2,4,6,8,10].map(n=>`<circle class="fs-rg-ring${n===10?" outer":""}" r="${RAD*n/10}"/>`).join("");
+  const axes = AREAS.map((_,i)=>{const [x,y]=pt(i,10);return `<line class="fs-rg-axis" x1="0" y1="0" x2="${f(x)}" y2="${f(y)}"/>`;}).join("");
+  const dots = AREAS.map(()=>`<circle class="fs-rg-dot" r="${opt.dot}"/>`).join("");
+  const POS = ["translate(-50%,-100%)","translate(0,-50%)","translate(0,-50%)","translate(-50%,0)","translate(-100%,-50%)","translate(-100%,-50%)"];
+  const labels = opt.labels ? AREAS.map((a,i)=>{ const x=50+Math.cos(ANG(i))*54, y=50+Math.sin(ANG(i))*54;
+    return `<span class="fs-rl" style="left:${f(x)}%;top:${f(y)}%;transform:${POS[i]}">${SHORT(a)}<b></b></span>`; }).join("") : "";
+  host.setAttribute("role","img");
+  host.innerHTML = `<div class="fs-radar-plot"><svg viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">${rings}${axes}<line class="fs-rg-leakline" x1="0" y1="0"/><g class="fs-rg-shape"><polygon class="fs-rg-poly"/>${dots}<circle class="fs-rg-leakring" r="${opt.dot+1}"/><circle class="fs-rg-leakdot" r="${opt.dot+0.6}"/></g></svg>${labels}</div>`;
+  const q = s => host.querySelector(s), qa = s => [...host.querySelectorAll(s)];
+  const poly=q(".fs-rg-poly"), dotEls=qa(".fs-rg-dot"), ll=q(".fs-rg-leakline"), ld=q(".fs-rg-leakdot"), lr=q(".fs-rg-leakring"), lab=qa(".fs-rl");
+  let li = -1;
+  return { host,
+    meta(){ // labels, leak marking, the text alternative
+      li = (opt.always || !allEqual()) ? leakIdx() : -1;
+      host.classList.toggle("has-leak", li>=0);
+      lab.forEach((el,i)=>{ el.classList.toggle("is-leak", i===li); el.lastChild.textContent = state.scores[AREAS[i].k]; });
+      host.setAttribute("aria-label", "Six areas, scored 1 to 10: "+AREAS.map(a=>SHORT(a)+" "+state.scores[a.k]).join(", ")+"."+(li>=0?" Lowest: "+SHORT(AREAS[li])+".":""));
+    },
+    draw(){ const P = disp.map((val,i)=>pt(i,val));
+      poly.setAttribute("points", P.map(p=>f(p[0])+","+f(p[1])).join(" "));
+      dotEls.forEach((d,i)=>{ d.setAttribute("cx",f(P[i][0])); d.setAttribute("cy",f(P[i][1])); d.style.opacity = i===li ? 0 : 1; });
+      if(li>=0){ const [x,y]=pt(li,10); ll.setAttribute("x2",f(x)); ll.setAttribute("y2",f(y));
+        [ld,lr].forEach(c=>{ c.setAttribute("cx",f(P[li][0])); c.setAttribute("cy",f(P[li][1])); }); }
+    } };
+}
+function radarFrame(){ let moving=false;
+  AREAS.forEach((a,i)=>{ const d=state.scores[a.k]-disp[i]; if(Math.abs(d)<0.012) disp[i]=state.scores[a.k]; else { disp[i]+=d*0.2; moving=true; } });
+  radars.forEach(r=>r.draw()); radarRaf = moving ? requestAnimationFrame(radarFrame) : 0; }
+function syncRadars(){ radars = radars.filter(r=>r && r.host.isConnected); radars.forEach(r=>r.meta());
+  if(RM.matches){ AREAS.forEach((a,i)=>disp[i]=state.scores[a.k]); radars.forEach(r=>r.draw()); return; }
+  radars.forEach(r=>r.draw()); if(!radarRaf) radarRaf=requestAnimationFrame(radarFrame); }
+function mountRadar(id, opt){ const r=makeRadar($(id),opt); if(r){ radars.push(r); r.meta(); r.draw(); } }
+function syncAreas(){ const flat=allEqual(), l=leak();
+  AREAS.forEach(a=>{ const r=$("r_"+a.k), s=state.scores[a.k]; r.style.setProperty("--f",((s-1)/9).toFixed(3)); r.setAttribute("aria-valuetext", s+" of 10");
+    $("a_"+a.k).classList.toggle("is-leak", !flat && a.k===l.k); });
+  $("fsTotal").textContent = AREAS.reduce((t,a)=>t+state.scores[a.k],0);
+  $("fsLeakName").innerHTML = flat ? "&mdash;" : SHORT(l)+"<small>"+state.scores[l.k]+" / 10</small>";
+  $("fsLeakRead").classList.toggle("is-leak", !flat);
+  syncRadars(); }
 
 // Weeks table
 $("ph1l").textContent = "Build · days 1–"+d1+" (ends "+fmt(dayDate(d1))+")";
@@ -304,6 +541,7 @@ function load(){ try{ const d=JSON.parse(localStorage.getItem("finishStrong90")|
   (d.tests||[]).forEach((v,i)=>{const c=document.querySelectorAll(".test")[i]; if(c) c.checked=v;});
   state.sent = !!d.sent;
   if(typeof d.step==="number") state.step=Math.min(d.step,4); }catch(e){} }
+// (the instrument is synced once after load(), at the bottom)
 document.addEventListener("input",e=>{ if(e.target.matches("input,textarea")) save(); });
 
 // Helpers
@@ -316,7 +554,7 @@ function verdict(t){ if(t>=48) return ["Strong","You're aligned. Use the rest of
 const esc = s => String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const v = id => $(id).value.trim();
 
-function prepFocus(){ const l=leak(); $("leakCallout").innerHTML=`<b>Your leak: ${l.n} (${state.scores[l.k]}/10).</b><br>${l.fix}`; $("goalIdeas").textContent=l.ideas; }
+function prepFocus(){ const l=leak(); syncRadars(); $("leakCallout").innerHTML=`<b>Your leak: ${l.n} (${state.scores[l.k]}/10).</b><br>${l.fix}`; $("goalIdeas").textContent=l.ideas; }
 
 function planPayload(firstName, email){
   const l=leak(), t=total(), [vt]=verdict(t);
@@ -362,7 +600,7 @@ function buildGate(){
 
 function buildResults(firstName){
   const t=total(), [vt,vd]=verdict(t), l=leak();
-  const bars=AREAS.map(a=>`<div class="bar${a.k===l.k?" leak":""}"><span>${a.n.split(" and ")[0]}</span><i><em style="width:${state.scores[a.k]*10}%"></em></i><span>${state.scores[a.k]}</span></div>`).join("");
+  const bars=AREAS.map((a,i)=>`<div class="bar${a.k===l.k?" leak":""}"><span>${a.n.split(" and ")[0]}</span><i><em style="width:${state.scores[a.k]*10}%;--i:${i}"></em></i><span>${state.scores[a.k]}</span></div>`).join("");
   let wk=""; weeks.forEach((d,i)=>{ if(i===0||phaseOf(i)!==phaseOf(i-1)) wk+=`<tr class="phase"><td colspan="3">${PH[phaseOf(i)]}: ${esc(v("ph"+(phaseOf(i)+1)))||"—"}</td></tr>`;
     wk+=`<tr><td>${i+1}</td><td>${fmt(d)}</td><td>${esc(v("w"+i))||'<span class="muted">—</span>'}</td></tr>`;});
   const stops=["stop1","stop2","stop3"].map(v).filter(Boolean);
@@ -378,10 +616,13 @@ function buildResults(firstName){
   $("results").innerHTML = `
    <div class="step-head"><span class="step-num">Step 5</span><h2 class="fs-h2">Your Finish Strong plan</h2><span class="step-time">15 min</span></div>
    ${firstName?`<div class="callout"><b>${esc(firstName)}, it&rsquo;s on its way to your inbox.</b> Read it again on a Friday. Everything below is also here to print.</div>`:""}
-   <div class="score-big"><b>${t}</b><span class="muted">/ 60</span></div>
-   <div class="verdict">${vt}</div><p>${vd}</p>
+   <div class="fs-readout">
+     <div><div class="score-big"><b>${t}</b><span class="muted">/ 60</span></div>
+     <div class="verdict">${vt}</div><p>${vd}</p></div>
+     <div class="fs-radar" id="fsRadarRes"></div>
+   </div>
    <div class="bars">${bars}</div>
-   <div class="callout"><b>Fix the leak first: ${l.n}.</b> ${l.fix}</div>
+   <div class="callout is-leak"><b>Fix the leak first: ${l.n}.</b> ${l.fix}</div>
    <h3 class="fs-h3">Finish Line goal</h3>
    <div class="goal">By December 31, I will ${esc(v("goal"))||"…"}</div>
    ${v("why")?`<p><b style="color:var(--cream);font-weight:500;">Why:</b> ${esc(v("why"))}</p>`:""}
@@ -411,27 +652,34 @@ function buildResults(firstName){
     const txt=prompts[+b.dataset.copy][1];
     try{ await navigator.clipboard.writeText(txt); }catch(e){ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(_){} ta.remove(); }
     b.textContent="Copied"; setTimeout(()=>b.textContent="Copy",1500); }));
+  mountRadar("fsRadarRes",{labels:true,dot:2.6,always:true}); syncRadars();
   $("print").addEventListener("click",()=>window.print());
   $("reset").addEventListener("click",()=>{ if(!confirm("Clear your answers and start over?")) return; try{localStorage.removeItem("finishStrong90");}catch(e){} location.reload(); });
 }
 
-function show(n){
+function show(n, user){
+  document.querySelector(".wrap").dataset.dir = n<state.step ? "back" : "fwd";
   state.step=n; document.querySelectorAll(".step").forEach(s=>s.classList.toggle("active",+s.dataset.step===n));
-  document.querySelectorAll("#stepnav span").forEach((s,i)=>s.classList.toggle("on",i<=n));
+  document.querySelectorAll("#stepnav li").forEach((s,i)=>{ s.classList.toggle("on",i<=n); s.classList.toggle("cur",i===n);
+    const b=s.firstElementChild; b.disabled = i>=n; if(i===n) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current"); });
   $("back").style.visibility = n===0?"hidden":"visible";
   $("next").style.display = n===4?"none":"";
   $("next").textContent = n===3?"See my plan":"Next";
   $("err").textContent="";
   if(n===1) prepFocus(); if(n===4) { if(state.sent) buildResults(); else buildGate(); }
-  save(); window.scrollTo({top: n===0?0:document.getElementById("stepnav").offsetTop-90, behavior:"smooth"});
+  save(); window.scrollTo({top: n===0?0:document.getElementById("stepnav").offsetTop-90, behavior: RM.matches?"auto":"smooth"});
+  if(user){ const h=document.querySelector(".step.active .fs-h2"); if(h){ h.tabIndex=-1; h.focus({preventScroll:true}); } } // keyboard and screen-reader users land on the new step
 }
 $("next").addEventListener("click",()=>{
   if(state.step===1 && !v("goal")){ $("err").textContent="Write your Finish Line goal to keep going."; $("goal").focus(); return; }
-  show(state.step+1); });
-$("back").addEventListener("click",()=>show(state.step-1));
+  show(state.step+1, true); });
+$("back").addEventListener("click",()=>show(state.step-1, true));
+$("stepnav").addEventListener("click",e=>{ const b=e.target.closest("button[data-go]"); if(b && !b.disabled && +b.dataset.go<state.step) show(+b.dataset.go, true); });
 
-load(); show(state.step);
+mountRadar("fsRadar",{labels:true,dot:2.6}); mountRadar("fsRadarMini",{labels:false,dot:5}); mountRadar("fsRadarLeak",{labels:false,dot:5,always:true});
+load(); AREAS.forEach((a,i)=>disp[i]=state.scores[a.k]); syncAreas(); show(state.step);
 })();
 </script>
+<script type="module" src="../js/site-3d.js"></script>
 </body>
 </html>

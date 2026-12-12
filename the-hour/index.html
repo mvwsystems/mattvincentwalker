@@ -81,7 +81,87 @@
 
     .hr-foot { font-family: var(--font-mono); font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--ash); text-align: center; margin-top: 60px; }
 
+    /* ── THE INSTRUMENT LAYER: ring, runs, response ── */
+    .hr-eyebrow { display: flex; align-items: center; gap: 10px; }
+    .hr-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); flex: none; }
+
+    /* fields: the line draws itself on focus and stays lit once filled */
+    .hr-line { background: linear-gradient(var(--amber), var(--amber)) no-repeat 0 100% / 0 1px; transition: border-color 0.3s, background-size 0.6s var(--ease-expo); border-radius: 0; }
+    .hr-line:focus { background-size: 100% 1px; }
+    .hr-line:not(:placeholder-shown) { border-color: var(--amber-dim); }
+    .hr-field:focus-within .hr-label { color: var(--amber); }
+    .hr-label { transition: color 0.3s; }
+
+    /* rules */
+    .hr-rule-row { position: relative; background: linear-gradient(180deg, rgba(24,21,18,0.82), rgba(12,10,9,0.82)); transition: background 0.5s; }
+    .hr-rule-row::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--amber); transform: scaleY(0); transform-origin: 50% 0; transition: transform 0.6s var(--ease-expo); }
+    .hr-rule-row:hover::before { transform: scaleY(1); }
+    .hr-rule-row:hover { background: linear-gradient(180deg, rgba(30,26,21,0.9), rgba(16,14,12,0.9)); }
+    .hr-rule-n { letter-spacing: 2px; }
+    .hr-rule-t { transition: color 0.3s; }
+    .hr-rule-row:hover .hr-rule-t { color: var(--white); }
+
+    /* the tracker panel */
+    .hr-inst { border: 1px solid var(--stone-light); background: linear-gradient(180deg, rgba(24,21,18,0.82), rgba(12,10,9,0.82)); margin-top: 22px; transition: border-color 0.8s; }
+    .hr-inst.is-complete { border-color: var(--amber-dim); }
+    .hr-inst-head { display: flex; align-items: center; justify-content: space-between; gap: 8px 18px; flex-wrap: wrap; padding: 14px 18px; border-bottom: 1px solid var(--stone); font: 400 9.5px/1.3 var(--font-mono); letter-spacing: 0.24em; text-transform: uppercase; }
+    .hr-inst-title { display: flex; align-items: center; gap: 10px; color: var(--amber); flex: none; }
+    .hr-inst-title::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+    .hr-inst-for { font: italic 400 17px/1.2 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--light); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hr-inst-body { display: grid; grid-template-columns: 200px 1fr; gap: 36px; align-items: center; padding: 26px 24px 8px; }
+    .hr-ring { position: relative; }
+    .hr-ring svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .hr-seg { fill: none; stroke: var(--stone-light); stroke-width: 9; transition: stroke 0.5s; }
+    .hr-seg.done { stroke: var(--amber); }
+    .hr-seg.next { stroke: var(--ash); }
+    .hr-ring-in { fill: none; stroke: var(--stone); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .hr-ring-out { fill: none; stroke: var(--amber-glow); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transform: rotate(-90deg); }
+    .is-complete .hr-ring-out { stroke-dashoffset: 0; }
+    .hr-ring-c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+    .hr-ring-c b { font: 300 3.6rem/1 var(--font-display); color: var(--amber); font-variant-numeric: lining-nums tabular-nums; transition: color 0.6s; }
+    .is-complete .hr-ring-c b { color: var(--amber-glow); }
+    .hr-ring-c span { font: 400 9px/1 var(--font-mono); letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+    .hr-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; margin: 0; }
+    .hr-stats > div { border-top: 1px solid var(--stone); padding-top: 14px; }
+    .hr-stats dt { font: 400 9px/1.3 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .hr-stats dd { margin: 0; font: 300 2.6rem/1 var(--font-display); color: var(--cream); font-variant-numeric: lining-nums tabular-nums; }
+    .hr-stats .is-cur dd { color: var(--amber); }
+    .hr-say { grid-column: 1 / -1; min-height: 28px; display: flex; align-items: center; font: 400 9.5px/1.5 var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); }
+    .is-complete .hr-say { font: italic 400 1.35rem/1.2 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--cream); }
+    .hr-inst .hr-grid { margin: 0; padding: 14px 24px 24px; }
+    .hr-day { position: relative; font-size: 10.5px; }
+    .hr-day.next { border-color: var(--amber-dim); color: var(--warm-gray); }
+    .hr-day:focus-visible, .hr-form .btn-primary:focus-visible { outline: 1px solid var(--amber-glow); outline-offset: 3px; }
+    .hr-day.done:hover { background: var(--amber-glow); border-color: var(--amber-glow); color: var(--black); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hr-eyebrow::before, .hr-inst-title::before { animation: hrStatus 2.5s ease-in-out infinite; }
+      @keyframes hrStatus { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.7); } }
+      .hr-day.pop { animation: hrPop 0.7s var(--ease-expo); }
+      @keyframes hrPop { 0% { transform: scale(0.82); box-shadow: 0 0 0 0 rgba(218,167,106,0.55); } 60% { box-shadow: 0 0 0 9px rgba(218,167,106,0); } 100% { transform: scale(1); box-shadow: 0 0 0 9px rgba(218,167,106,0); } }
+      .hr-seg.pop { animation: hrSeg 0.9s ease-out; }
+      @keyframes hrSeg { 0% { stroke: #f5f1e9; stroke-width: 15; } 100% { stroke: var(--amber); stroke-width: 9; } }
+      .hr-ring-c b.pop { animation: hrNum 0.6s var(--ease-expo); }
+      @keyframes hrNum { 0% { transform: translateY(8px); opacity: 0.2; } }
+      .hr-ring-out { transition: stroke-dashoffset 1.6s var(--ease-expo) 0.3s; }
+      /* day thirty: the ring closes, one lap of light */
+      .hr-inst.finale .hr-seg { animation: hrLap 0.9s ease-out both; animation-delay: calc(var(--i) * 34ms); }
+      @keyframes hrLap { 0% { stroke: var(--amber); } 30% { stroke: #f5f1e9; stroke-width: 13; } 100% { stroke: var(--amber); stroke-width: 9; } }
+      .hr-inst.finale .hr-say { animation: hrSayIn 1.2s var(--ease-expo) 0.9s both; }
+      @keyframes hrSayIn { from { opacity: 0; transform: translateY(8px); } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hr-line, .hr-rule-row::before, .hr-seg, .hr-day { transition: none; }
+    }
+
     @media (max-width: 640px) {
+      .hr-inst-body { grid-template-columns: 132px 1fr; gap: 20px; padding: 20px 16px 6px; }
+      .hr-ring-c b { font-size: 2.5rem; }
+      .hr-stats { gap: 0 16px; }
+      .hr-stats dd { font-size: 2.1rem; }
+      .hr-stats dt { letter-spacing: 0.14em; }
+      .hr-inst .hr-grid { padding: 12px 16px 18px; }
+      .hr-inst-for { flex-basis: 100%; }
       .hr-wrap { padding: 96px 20px 64px; }
       .hr-two { grid-template-columns: 1fr; gap: 22px; }
       .hr-grid { grid-template-columns: repeat(6, 1fr); }
@@ -186,8 +266,21 @@
     <h3 class="hr-kicker">Step three</h3>
     <h2 class="hr-h2">Mark the day.</h2>
     <p>Tap a square when the hour is done. It saves on this device, so come back to the same page tomorrow.</p>
-    <div class="hr-grid" id="grid"></div>
-    <div class="hr-count"><b id="done">0</b> of 30 &middot; longest run <b id="streak">0</b></div>
+    <div class="hr-inst" id="hrInst">
+      <div class="hr-inst-head"><span class="hr-inst-title">Thirty days</span><span class="hr-inst-for" id="hrFor"></span></div>
+      <div class="hr-inst-body">
+        <div class="hr-ring">
+          <svg viewBox="-100 -100 200 200" id="ring" aria-hidden="true" focusable="false"></svg>
+          <div class="hr-ring-c"><b id="done">0</b><span>of 30</span></div>
+        </div>
+        <dl class="hr-stats">
+          <div class="is-cur"><dt>Current run</dt><dd id="cur">0</dd></div>
+          <div><dt>Longest run</dt><dd id="streak">0</dd></div>
+        </dl>
+        <div class="hr-say" id="say" role="status" aria-live="polite"></div>
+      </div>
+      <div class="hr-grid" id="grid" role="group" aria-label="Thirty days"></div>
+    </div>
   </div>
 
   <div class="hr-rule"></div>
@@ -200,7 +293,7 @@
       <p>Put your email in and I&rsquo;ll send you The Grounding Protocol now, then one letter a week while you&rsquo;re in the thirty days &mdash; one thing I&rsquo;m working through, and the structure underneath it.</p>
       <p>Most men quit around day nine. It helps to hear from someone who has been there on day nine.</p>
       <div class="subscribe-form hr-form" data-subscribe-form data-source="the-hour" style="margin:0;">
-        <input type="email" class="hr-input" placeholder="your@email.com">
+        <input type="email" class="hr-input" placeholder="your@email.com" aria-label="Email address" autocomplete="email">
         <button class="btn-primary">Start the thirty</button>
       </div>
       <p data-subscribe-status style="display:none;font-family:var(--font-mono);font-size:10px;color:var(--amber);letter-spacing:2px;margin-top:14px;text-transform:uppercase;"></p>
@@ -226,8 +319,42 @@
     var el = document.getElementById(id);
     if (!el) return;
     if (state[id]) el.value = state[id];
-    el.addEventListener('input', function () { state[id] = el.value; save(); });
+    el.addEventListener('input', function () { state[id] = el.value; save(); paintFor(); });
   });
+
+  var inst = document.getElementById('hrInst');
+  var ring = document.getElementById('ring');
+  var curEl = document.getElementById('cur');
+  var sayEl = document.getElementById('say');
+  var forEl = document.getElementById('hrFor');
+  var segs = [], btns = [];
+  var CLOSING = 'Thirty days is thirty hours.';
+
+  // the panel carries the commitment: what, when, where
+  function paintFor() {
+    forEl.textContent = ['thing', 'when', 'where'].map(function (id) { return (state[id] || '').trim(); }).filter(Boolean).join(' \u00b7 ');
+  }
+  // thirty segments, clockwise from the top
+  (function () {
+    var R = 84, html = '<circle class="hr-ring-in" r="70"/><circle class="hr-ring-out" r="96" pathLength="1"/>';
+    for (var i = 0; i < 30; i++) {
+      var a0 = (-90 + i * 12 + 1.3) * Math.PI / 180, a1 = (-90 + (i + 1) * 12 - 1.3) * Math.PI / 180;
+      html += '<path class="hr-seg" style="--i:' + i + '" d="M' + (R * Math.cos(a0)).toFixed(2) + ' ' + (R * Math.sin(a0)).toFixed(2) +
+        ' A' + R + ' ' + R + ' 0 0 1 ' + (R * Math.cos(a1)).toFixed(2) + ' ' + (R * Math.sin(a1)).toFixed(2) + '"/>';
+    }
+    ring.innerHTML = html;
+    segs = [].slice.call(ring.querySelectorAll('.hr-seg'));
+  })();
+  // the run that ends on the last day marked
+  function currentRun() {
+    var last = state.days.lastIndexOf(true), run = 0;
+    for (var i = last; i >= 0 && state.days[i]; i--) run++;
+    return run;
+  }
+  function pop(el) {
+    if (!el) return;
+    el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop');
+  }
 
   function longestRun() {
     var best = 0, run = 0;
@@ -240,8 +367,19 @@
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
   }
   function paint() {
-    doneEl.textContent = state.days.filter(Boolean).length;
+    var n = state.days.filter(Boolean).length, next = state.days.indexOf(false);
+    doneEl.textContent = n;
     streakEl.textContent = longestRun();
+    curEl.textContent = currentRun();
+    for (var i = 0; i < 30; i++) {
+      segs[i].classList.toggle('done', !!state.days[i]);
+      segs[i].classList.toggle('next', i === next);
+      if (btns[i]) { btns[i].classList.toggle('next', i === next); btns[i].setAttribute('aria-pressed', state.days[i] ? 'true' : 'false'); }
+    }
+    inst.classList.toggle('is-complete', n === 30);
+    if (n === 30) sayEl.textContent = CLOSING;
+    else if (sayEl.textContent === CLOSING) sayEl.textContent = '';
+    return n;
   }
   for (var i = 0; i < 30; i++) {
     (function (i) {
@@ -253,12 +391,23 @@
       b.addEventListener('click', function () {
         state.days[i] = !state.days[i];
         b.classList.toggle('done', state.days[i]);
-        save(); paint();
+        save();
+        var n = paint(), run = currentRun();
+        inst.classList.remove('finale');
+        if (state.days[i]) {
+          pop(b); pop(segs[i]); pop(doneEl);
+          if (n === 30) { void inst.getBoundingClientRect(); inst.classList.add('finale'); }
+          else sayEl.textContent = 'Day ' + (i + 1) + ' marked' + (run > 1 && state.days.lastIndexOf(true) === i ? ' \u00b7 ' + run + ' in a row' : '');
+        } else {
+          b.classList.remove('pop'); segs[i].classList.remove('pop');
+          sayEl.textContent = 'Day ' + (i + 1) + ' cleared';
+        }
       });
+      btns.push(b);
       grid.appendChild(b);
     })(i);
   }
-  paint();
+  paint(); paintFor();
 })();
 </script>
 
@@ -269,6 +418,7 @@
     var btn = wrapper.querySelector('button');
     var status = wrapper.parentElement.querySelector('[data-subscribe-status]');
     if (!input || !btn) return;
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); btn.click(); } });
     btn.addEventListener('click', async function () {
       var email = input.value.trim();
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -298,5 +448,6 @@
 })();
 </script>
 
+<script type="module" src="../js/site-3d.js"></script>
 </body>
 </html>
