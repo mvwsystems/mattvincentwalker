@@ -94,7 +94,7 @@
   .star-tip.tappable { pointer-events: auto; cursor: pointer; }
   .star-tip::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 12px; background: linear-gradient(#c8935a, transparent); }
   .star-tip-name { font-family: "Cormorant Garamond", Georgia, serif; font-size: 19px; line-height: 1.2; color: #f5f1eb; }
-  .star-tip-meta { font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #8a6a3e; }
+  .star-tip-meta { font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #a8834f; }
   .star-tip-go { display: none; font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #c8935a; margin-top: 4px; }
   .star-tip.tappable .star-tip-go { display: block; }
   @media (max-width: 640px) { .star-tip { white-space: normal; max-width: 230px; text-align: center; } .galaxy-anchor { top: 52%; } }
@@ -109,7 +109,7 @@
   .system-row.has-def { cursor:pointer; }
   .def-panel { max-height:0; overflow:hidden; transition:max-height 0.4s cubic-bezier(0.16,1,0.3,1); font-family:'Outfit',sans-serif; font-size:13px; font-weight:300; color:#a09a90; line-height:1.65; }
   .def-panel.open { max-height:400px; margin-top:10px; padding-bottom:2px; }
-  .def-chevron { font-size:10px; font-family:'JetBrains Mono',monospace; color:#4a4640; flex-shrink:0; margin-top:6px; transition:transform 0.3s cubic-bezier(0.16,1,0.3,1); display:block; }
+  .def-chevron { font-size:10px; font-family:'JetBrains Mono',monospace; color: #77726a; flex-shrink:0; margin-top:6px; transition:transform 0.3s cubic-bezier(0.16,1,0.3,1); display:block; }
 </style>
   <script type="application/ld+json">
   {
@@ -154,6 +154,7 @@
   <div class="nav-overlay" id="navOverlay" onclick="toggleNav()"></div>
   <ul class="nav-links" id="navLinks">
     <li><a href="about.html">About</a></li>
+    <li><a href="future-proof-founder.html">Future-Proof Founder</a></li>
     <li><a href="letter.html">The Letter</a></li>
     <li><a href="work-with-me.html">Work With Me</a></li>
     <li><a href="the-synthesis.html">The Synthesis</a></li>
@@ -1136,5 +1137,6 @@ document.addEventListener('DOMContentLoaded', function() {
   </div>
   <div style="width:100%;order:3;text-align:center;margin-top:20px;font-family:var(--font-mono),monospace;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted,#7a756d);">Timeless principles. Modern systems. A life fully lived.</div>
 </footer>
+<script src="js/deep-end-fx.js" defer></script>
 </body>
 </html>
