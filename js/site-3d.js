@@ -108,7 +108,7 @@ hr.divider.v3d-draw.on{transform:scaleX(1)}
   bar.innerHTML = '<i></i>';
   /* pages with their own progress rail (the Break Point quiz) keep theirs */
   if (!document.getElementById('progress-rail')) document.body.appendChild(bar);
-  const mirror = $$('.mirror-line');
+  const mirror = Array.from($$('.mirror-line')).filter((el) => !el.closest('.nol'));   // the homepage scene lights its own
   let queued = false;
   const onScroll = () => {
     queued = false;
@@ -382,7 +382,7 @@ function emblems() {
   if (header) glyph(slot(header, 'v3d-glyph-slot'));
 
   /* homepage */
-  const turn = $('.turn > div:first-child');
+  const turn = $('.nol') ? null : $('.turn > div:first-child');   // the homepage scene takes this job now
   if (turn) {
     const s = document.createElement('div');
     s.className = 'v3d-align-slot';

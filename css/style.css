@@ -29,7 +29,7 @@
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--ash) var(--black); overflow-x: hidden; }
+html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--ash) var(--black); overflow-x: clip; }
 
 body {
   background: var(--black-warm);
@@ -37,7 +37,7 @@ body {
   font-family: var(--font-body);
   font-weight: 300;
   line-height: 1.7;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
