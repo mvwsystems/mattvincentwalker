@@ -257,10 +257,6 @@
     .cohort-facts > div + div { padding-left: 20px; border-left: 1px solid rgba(74,70,67,0.3); }
     .cf-l { font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
     .cf-v { font-family: var(--font-display); font-size: 1.5rem; color: var(--white); line-height: 1.1; }
-    .seat-row { display: flex; align-items: center; gap: 8px; margin-top: 22px; }
-    .seat-row span { width: 14px; height: 14px; border: 1px solid var(--amber); }
-    .seat-row span.taken { background: var(--amber); }
-    .seat-row em { font-style: normal; font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--amber); margin-left: 8px; }
     .program-name { font-family: var(--font-mono); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--amber); margin-top: 22px; }
     .program-title em { font-style: italic; color: var(--white); }
     .program-lede + .program-lede { margin-top: 16px; }
@@ -457,7 +453,6 @@
       <div><span class="cf-l">Starts</span><span class="cf-v">Jan 25</span></div>
       <div><span class="cf-l">Format</span><span class="cf-v">Weekly 1:1</span></div>
     </div>
-    <div class="seat-row reveal" aria-label="5 of 5 seats open"><span></span><span></span><span></span><span></span><span></span><em>5 of 5 seats open</em></div>
   </div>
   <div id="apply">
     <div class="program-list">
@@ -670,7 +665,6 @@
   });
 })();
 </script>
-<script src="js/seats.js"></script>
 <script src="js/noise-order-leverage.js"></script>
 <script src="js/vendor/lenis-1.3.32.min.js"></script>
 <script src="js/smooth.js"></script>
