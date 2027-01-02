@@ -7,15 +7,15 @@
   --charcoal: #161412;
   --stone: #232019;
   --stone-light: #2e2a22;
-  --ash: #4a4640;
-  --muted: #7a756d;
+  --ash: #77726a;
+  --muted: #9b958b;
   --warm-gray: #a09a90;
   --light: #d4cec4;
   --cream: #eae4d8;
   --white: #f5f1e9;
   --amber: #c8935a;
   --amber-glow: #daa76a;
-  --amber-dim: #8a6a3e;
+  --amber-dim: #a8834f;
   --amber-deep: #6b4f2a;
   --ember: #b87333;
 
@@ -29,7 +29,7 @@
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--ash) var(--black); overflow-x: hidden; }
+html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--ash) var(--black); overflow-x: clip; }
 
 body {
   background: var(--black-warm);
@@ -37,7 +37,7 @@ body {
   font-family: var(--font-body);
   font-weight: 300;
   line-height: 1.7;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 

@@ -10,14 +10,14 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#0c0a09">
   <link rel="canonical" href="https://mattvincentwalker.com/">
-  <title>Matt Vincent Walker</title>
+  <title>Matt Vincent Walker | AI Leadership Coach for Founders and CEOs</title>
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mattvincentwalker.com/">
-  <meta property="og:title" content="Become the man they already think you are.">
-  <meta property="og:description" content="For men handling hard things and refusing to quit. One letter a week on inner order, real connection, and work that doesn't cost you your life.">
+  <meta property="og:title" content="Inner order. Outer leverage.">
+  <meta property="og:description" content="Coaching for founders and CEOs to find their bottlenecks and put the right AI and systems to work.">
   <meta property="og:image" content="https://mattvincentwalker.com/images/mvw-portrait.jpeg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="description" content="For men handling hard things and refusing to quit. One letter a week on inner order, real connection, and work that doesn't cost you your life — from a husband, father, and coach in Fort Worth, Texas.">
+  <meta name="description" content="Inner order. Outer leverage. Coaching for founders and CEOs to find their bottlenecks and put the right AI and systems to work.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
@@ -234,6 +234,52 @@
       color: var(--amber-dim); margin-top: 20px;
     }
 
+
+    /* ── HERO CTA row ── */
+    .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 28px; }
+    .btn-primary.as-link { display: inline-block; text-decoration: none; }
+
+    /* ── METHOD rows (reuse work-row look) ── */
+    .method-rows .work-row { grid-template-columns: 40px minmax(0,1fr); cursor: default; }
+    .method-rows .work-row:hover { background: none; padding-left: 0; padding-right: 0; }
+    .method-rows .work-row:hover .index-name { color: var(--cream); }
+
+    /* ── COHORT ── */
+    .cohort-pill { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px; padding: 9px 14px;
+      border: 1px solid var(--amber-dim); font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--cream); text-decoration: none; transition: border-color 0.3s, color 0.3s;
+      opacity: 0; animation: fadeUp 0.8s 0.05s var(--ease-expo) forwards; }
+    .cohort-pill:hover { border-color: var(--amber); color: var(--amber); }
+    .cp-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(200,147,90,0.15); }
+    .cohort-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 36px; max-width: 500px;
+      border-top: 1px solid rgba(74,70,67,0.3); border-bottom: 1px solid rgba(74,70,67,0.3); }
+    .cohort-facts > div { padding: 18px 0; display: flex; flex-direction: column; gap: 6px; }
+    .cohort-facts > div + div { padding-left: 20px; border-left: 1px solid rgba(74,70,67,0.3); }
+    .cf-l { font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+    .cf-v { font-family: var(--font-display); font-size: 1.5rem; color: var(--white); line-height: 1.1; }
+    .seat-row { display: flex; align-items: center; gap: 8px; margin-top: 22px; }
+    .seat-row span { width: 14px; height: 14px; border: 1px solid var(--amber); }
+    .seat-row span.taken { background: var(--amber); }
+    .seat-row em { font-style: normal; font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--amber); margin-left: 8px; }
+    .program-name { font-family: var(--font-mono); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--amber); margin-top: 22px; }
+    .program-title em { font-style: italic; color: var(--white); }
+    .program-lede + .program-lede { margin-top: 16px; }
+    .program-lede.strong { color: var(--cream); }
+    .pl-k { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--amber-dim); margin-bottom: 6px; }
+    .program .turn-why { margin-top: 36px; }
+    /* ── PROGRAM ── */
+    .program { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 90px; align-items: start;
+      padding: 120px 48px; max-width: 1240px; margin: 0 auto; }
+    .program-title { font-family: var(--font-display); font-size: clamp(2.4rem, 4.2vw, 3.8rem); font-weight: 400;
+      color: var(--white); margin: 18px 0 24px; letter-spacing: -0.01em; line-height: 1.1; }
+    .program-lede { font-size: 15.5px; font-weight: 300; color: var(--warm-gray); line-height: 1.85; max-width: 500px; }
+    .program-list { margin-top: 8px; }
+    .program-line { font-family: var(--font-display); font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 300; line-height: 1.4;
+      color: var(--cream); padding: 18px 0; border-bottom: 1px solid rgba(74,70,67,0.2); }
+    .program-line:first-child { border-top: 1px solid rgba(74,70,67,0.2); }
+    .program-cta { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; }
+    @media (max-width: 900px) { .program { grid-template-columns: 1fr; gap: 48px; padding: 80px 24px; } }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
       .mirror, .work-section, .bio-band { padding: 80px 24px; }
@@ -255,7 +301,45 @@
       .hero-copy { padding: 12px 24px 48px; }
       .hero-stats { position: static; padding: 0 24px 56px; }
     }
-  </style>
+  
+    /* ── Noise · Order · Leverage (the one big scene) ── */
+    .nol { position: relative; background: var(--black-warm); border-top: 1px solid rgba(74,70,67,0.2); }
+    .nol-canvas { display: none; }
+    .nol-steps { max-width: 1240px; margin: 0 auto; padding: 120px 48px; display: grid; gap: 96px; }
+    .nol-word { font-family: var(--font-display); font-weight: 300; font-size: clamp(56px, 8vw, 112px); line-height: 1; color: var(--white); margin: 0 0 28px; }
+    .nol-step:nth-child(2) .nol-word { color: var(--cream); }
+    .nol-step:nth-child(3) .nol-word { color: var(--amber-glow); }
+    .nol-text { font-family: var(--font-display); font-size: clamp(22px, 2.2vw, 28px); line-height: 1.45; color: var(--light); max-width: 30ch; margin: 0 0 28px; }
+    .nol .mirror-lines { margin-top: 0; max-width: 620px; }
+    .nol.on { height: 380vh; }
+    .nol.on .nol-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+    .nol.on .nol-canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+    .nol.on .nol-pin::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(90deg, var(--black-warm) 0%, rgba(12,10,9,0.92) 34%, rgba(12,10,9,0) 56%); }
+    .nol.on .nol-steps { position: absolute; inset: 0; z-index: 2; display: block; padding: 0 48px; max-width: 1240px; }
+    .nol.on .nol-step { position: absolute; left: 48px; top: 50%; width: min(560px, 46vw); transform: translateY(-46%); opacity: 0;
+      transition: opacity .7s var(--ease-quart), transform .9s var(--ease-expo); pointer-events: none; }
+    .nol.on .nol-step.active { opacity: 1; transform: translateY(-50%); pointer-events: auto; }
+    .nol.on .mirror-line { font-size: clamp(20px, 1.9vw, 26px); padding: 14px 0; }
+    @media (min-width: 1336px) { .nol.on .nol-step { left: calc((100vw - 1240px) / 2 + 48px); } }
+    @media (max-width: 819px) {
+      .nol-steps { padding: 80px 24px; gap: 72px; }
+      .nol.on .nol-pin::before { background: linear-gradient(180deg, rgba(12,10,9,0) 30%, rgba(12,10,9,0.9) 50%, var(--black-warm) 62%); }
+      .nol.on .nol-steps { padding: 0 24px; }
+      .nol.on .nol-step { left: 24px; right: 24px; width: auto; top: auto; bottom: 7svh; transform: translateY(16px); }
+      .nol.on .nol-step.active { transform: none; }
+      .nol.on .nol-word { font-size: 52px; margin-bottom: 16px; }
+      .nol.on .mirror-line { font-size: 18px; padding: 9px 0; }
+      .nol.on .nol-text { font-size: 21px; }
+    }
+
+
+    /* Lenis 1.3.32 */
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+    .lenis.lenis-stopped { overflow: clip; }
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -265,7 +349,7 @@
     "jobTitle": "Coach, Writer, and Systems Consultant",
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Concordia University Irvine" },
     "knowsAbout": ["Executive Coaching", "Men's Formation", "Fatherhood", "AI Systems", "Systems Thinking", "Christian Theology"],
-    "sameAs": ["https://6signal.co","https://vinceresociety.com","https://www.linkedin.com/in/mattvwalker/","https://www.youtube.com/@MattVincentWalker"]
+    "sameAs": ["https://vincereai.com","https://vinceresociety.com","https://www.linkedin.com/in/mattvwalker/","https://www.youtube.com/@MattVincentWalker"]
   }
   </script>
   <link rel="stylesheet" href="css/nav.css">
@@ -284,6 +368,7 @@
   <div class="nav-overlay" id="navOverlay" onclick="toggleNav()"></div>
   <ul class="nav-links" id="navLinks">
     <li><a href="about.html">About</a></li>
+    <li><a href="future-proof-founder.html">Future-Proof Founder</a></li>
     <li><a href="letter.html">The Letter</a></li>
     <li><a href="work-with-me.html">Work With Me</a></li>
     <li><a href="the-synthesis.html">The Synthesis</a></li>
@@ -301,53 +386,91 @@
 </nav>
 
 <!-- ═══ HERO — recognition ═══ -->
-<section class="hero-split">
+<section class="hero-split" id="top">
   <div class="hero-copy">
-    <div class="hero-overline">For the man carrying weight</div>
-    <h1 class="hero-headline reveal-lines">Become the man they <em>already</em> think you are.</h1>
-    <p class="hero-lede">On the worst night of my life, my son still thought I was his hero. I decided to become the man he already saw. I write for men doing the same &mdash; handling hard things, holding onto faith, leading at home and at work, and refusing to quit.</p>
+    <a class="cohort-pill" href="#program"><span class="cp-dot"></span>January cohort &middot; 5 seats &middot; Applications open &rarr;</a>
+    <div class="hero-overline" id="heroOver">AI leadership coaching for founders and CEOs</div>
+    <h1 class="hero-headline reveal-lines" id="heroHead">Inner order.<br><em>Outer leverage.</em></h1>
+    <p class="hero-lede" id="heroLede">I coach leaders to see their days clearly, find the bottleneck costing them most, and put the right AI and systems to work on it. You keep the decisions. You get your time back.</p>
     <div class="hero-form">
-      <div class="subscribe-form" data-subscribe-form data-source="hero" style="margin:0;">
-        <input type="email" class="subscribe-input" placeholder="your@email.com">
-        <button class="btn-primary">Get the Letter</button>
+      <div class="hero-ctas">
+        <a class="btn-primary as-link" href="#apply">Apply for the January cohort</a>
+        <a class="hero-link" href="#letter">Or get the letter</a>
       </div>
-      <p data-subscribe-status style="display:none;font-family:var(--font-mono);font-size:10px;color:var(--amber);letter-spacing:2px;margin-top:12px;text-transform:uppercase;"></p>
-      <p class="hero-micro">One letter a week &middot; The Grounding Protocol, free when you join</p>
     </div>
   </div>
   <div class="hero-portrait">
     <img src="images/mvw-portrait.jpeg" alt="Matt Vincent Walker">
   </div>
-  <div class="hero-stats">
-    <span>Husband</span><span class="dot">·</span><span>Father of two</span><span class="dot">·</span><span>Fort Worth, Texas</span>
+</section>
+
+<!-- ═══ NOISE · ORDER · LEVERAGE — the one big scene ═══ -->
+<section class="nol" id="noise" aria-label="Noise, order, leverage">
+  <div class="nol-pin">
+    <canvas class="nol-canvas" aria-hidden="true"></canvas>
+    <div class="nol-steps">
+      <div class="nol-step active">
+        <h2 class="nol-word">Noise.</h2>
+        <div class="mirror-lines">
+          <p class="mirror-line">Every decision still runs through you.</p>
+          <p class="mirror-line">You&rsquo;ve tried the AI tools. Most of them added noise.</p>
+          <p class="mirror-line">Your calendar runs you, and the work that matters waits for the evening.</p>
+          <p class="mirror-line">You lead people, and nobody is leading you.</p>
+          <p class="mirror-line">Home gets what&rsquo;s left.</p>
+        </div>
+      </div>
+      <div class="nol-step">
+        <h2 class="nol-word">Order.</h2>
+        <p class="nol-text">It starts on the inside. What you stand on under pressure, what you&rsquo;re building, and what can wait. Get that clear and the noise loses its grip.</p>
+      </div>
+      <div class="nol-step">
+        <h2 class="nol-word">Leverage.</h2>
+        <p class="nol-text">Then the right AI and systems carry the weight, and the business holds when you step away. A whole company should never run on one person&rsquo;s attention.</p>
+        <p><a class="hero-link" href="break-point/">Find out where you&rsquo;ll break, in three minutes →</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ═══ MIRROR — recognition deepens ═══ -->
-<section class="mirror">
-  <div class="section-label reveal">If this is you</div>
-  <div class="mirror-lines">
-    <p class="mirror-line reveal">You&rsquo;re the one everyone leans on.</p>
-    <p class="mirror-line reveal">You haven&rsquo;t told anyone how tired you are.</p>
-    <p class="mirror-line reveal">You pray, and you keep going, and some nights you wonder if either one is working.</p>
-    <p class="mirror-line reveal">You love your family more than your own life &mdash; and they get what&rsquo;s left of you.</p>
-    <p class="mirror-line reveal">You&rsquo;ve built something real. You&rsquo;re not sure it&rsquo;s building you.</p>
-  </div>
-  <p class="mirror-close reveal">You&rsquo;re not weak. You&rsquo;re carrying real weight with nothing built underneath to hold it. <em>That part can change.</em></p>
-  <p class="reveal" style="margin-top:36px;"><a class="hero-link" href="break-point/">Find out where you&rsquo;ll break &mdash; three minutes →</a></p>
-</section>
-
-<!-- ═══ TURN — hope ═══ -->
+<!-- ═══ METHOD ═══ -->
 <section class="turn">
   <div>
-    <div class="section-label reveal">It can be different</div>
-    <h2 class="turn-title reveal-lines">Alignment creates power.</h2>
+    <h2 class="turn-title reveal-lines">Alignment creates power. <em>Leverage multiplies it.</em></h2>
   </div>
-  <div class="turn-body">
-    <p class="reveal">I don&rsquo;t mean hustle. I mean the opposite. When the inside is in order &mdash; who you are, what you actually believe at 3 a.m., what you&rsquo;re standing on when the pressure comes &mdash; the outside stops costing so much. Work gets lighter. Home gets warmer. You stop surviving your life and start living it.</p>
-    <p class="reveal">That&rsquo;s not a mindset. It&rsquo;s a way of building. Structure that holds when you can&rsquo;t. Habits that don&rsquo;t need motivation. Systems, and where they help, AI, so the work stops eating the life. Enough room in your days for the people you&rsquo;re doing it all for.</p>
-    <p class="reveal strong">Freedom inside. Freedom at home. Freedom in your work. In that order.</p>
-    <p class="turn-why reveal">My kids are the why behind every bit of it. I savor them differently now. That&rsquo;s the whole point.</p>
+  <div class="turn-body method-rows">
+    <div class="work-row reveal"><span class="index-num">01</span><span><span class="index-name">Think</span><span class="index-sub">Get clear on what you&rsquo;re building and what you stand on under pressure. A scattered leader buys scattered tools.</span></span></div>
+    <div class="work-row reveal"><span class="index-num">02</span><span><span class="index-name">Find</span><span class="index-sub">Walk through your real week and name the bottleneck. Usually it&rsquo;s one decision, one handoff, or one habit.</span></span></div>
+    <div class="work-row reveal"><span class="index-num">03</span><span><span class="index-name">Apply</span><span class="index-sub">Choose the AI or system that fits that bottleneck. Some weeks it&rsquo;s an agent. Some weeks it&rsquo;s a checklist.</span></span></div>
+    <div class="work-row reveal"><span class="index-num">04</span><span><span class="index-name">Execute</span><span class="index-sub">Put it to work, with weekly accountability, until it runs without you.</span></span></div>
+  </div>
+</section>
+
+<!-- ═══ PROGRAM ═══ -->
+<section class="program" id="program">
+  <div>
+    <div class="program-name reveal">Future-Proof Founder</div>
+    <h2 class="program-title reveal-lines">You built the business. <em>Now it runs you.</em></h2>
+    <p class="program-lede reveal">It wakes you before the alarm. Every decision lands on your desk, every fire finds your phone, and the people you built it for get the tired version of you.</p>
+    <p class="program-lede reveal strong">It can run without you on top of it. You can come home with something left.</p>
+    <div class="cohort-facts reveal">
+      <div><span class="cf-l">Seats</span><span class="cf-v">5</span></div>
+      <div><span class="cf-l">Starts</span><span class="cf-v">Jan 25</span></div>
+      <div><span class="cf-l">Format</span><span class="cf-v">Weekly 1:1</span></div>
+    </div>
+    <div class="seat-row reveal" aria-label="5 of 5 seats open"><span></span><span></span><span></span><span></span><span></span><em>5 of 5 seats open</em></div>
+  </div>
+  <div id="apply">
+    <div class="program-list">
+      <p class="program-line reveal"><span class="pl-k">The cause</span>A handful of bottlenecks run straight through you.</p>
+      <p class="program-line reveal"><span class="pl-k">The fix</span>We find them one at a time. Clear thinking first, then the right AI or system.</p>
+      <p class="program-line reveal"><span class="pl-k">The result</span>Hours back every week, and a business that holds when you step away.</p>
+    </div>
+    <p class="turn-why reveal">This is coaching. I ask the questions, you reach the conclusions, and we build what fits.</p>
+    <div class="program-cta reveal">
+      <a class="btn-primary as-link" href="future-proof-founder.html#apply">Apply for one of five seats</a>
+      <a class="hero-link" href="future-proof-founder.html">How it works &rarr;</a>
+    </div>
+    <p class="hero-micro reveal">I read every application myself &middot; Reply within 48 hours</p>
   </div>
 </section>
 
@@ -355,11 +478,11 @@
 <section class="bio-band">
   <img class="bio-photo reveal" src="images/mvw-portrait.jpeg" alt="Matt Vincent Walker">
   <div class="bio-copy">
-    <div class="section-label reveal">My story</div>
     <h2 class="bio-name reveal">I&rsquo;m Matt.</h2>
     <p class="bio-text reveal">Husband, dad of two, forty-three, just west of Fort Worth. Nearly twenty years in pastoral ministry. Then Fortune 500 sales. Then AI and systems. I&rsquo;m a Christian &mdash; not the loud kind. The kind who had to find out what he actually believed at the bottom.</p>
     <p class="bio-text reveal">Because there was a bottom. A territory cut took a third of my income the year we closed on the house we&rsquo;d built. Debt. Two jobs. Drinking to take the edge off. A marriage that nearly didn&rsquo;t survive. And one night I came closer to not being here than I ever intend to be again.</p>
-    <p class="bio-text reveal">What pulled me back was my son, who believed I was his hero. I decided to become the man he already thought I was. Not with a breakthrough &mdash; with a decision, and then structure, <em>one brick at a time.</em> The structure became a framework. The framework became this.</p>
+    <p class="bio-text reveal">What pulled me back was my son, who believed I was his hero. I decided to become the man he already thought I was. Not with a breakthrough &mdash; with a decision, and then structure, <em>one brick at a time.</em> All of it went into the same dotted notebooks I&rsquo;ve kept since 2006. The structure became a framework. The framework became this.</p>
+    <p class="bio-text reveal"><em>Systems came first. AI came second, as the tool that helped me catch up. Now I help leaders put both to work.</em></p>
     <a class="hero-link reveal" href="about.html" style="display:inline-block;margin-top:14px;">Read the whole story</a>
   </div>
 </section>
@@ -409,15 +532,14 @@
 <!-- ═══ PATH — how I help ═══ -->
 <section class="work-section">
   <div>
-    <div class="section-label reveal">How I help</div>
-    <h2 class="work-title reveal">Three ways in. Same work.</h2>
-    <p class="work-body reveal">Everything I do is one job: help a man get his inside in order so his outside stops costing him what matters most. Sometimes that&rsquo;s a letter. Sometimes it&rsquo;s a season of coaching. Sometimes it&rsquo;s building the systems and AI that give him his evenings back.</p>
+    <h2 class="work-title reveal">Four ways in. Same work.</h2>
+    <p class="work-body reveal">Everything I do is one job: help a leader get his inside in order so his outside stops costing him what matters most. Sometimes that&rsquo;s a letter. Sometimes it&rsquo;s a season of coaching. Sometimes it&rsquo;s building the systems and AI that give him his evenings back.</p>
     <p class="work-aside reveal">I also speak &mdash; retreats, conferences, churches &mdash; for rooms where easy answers have stopped working. <a href="speaking.html">Bring me in</a>.</p>
   </div>
   <div>
-    <a class="work-row reveal" href="letter.html">
+    <a class="work-row reveal" href="#program">
       <span class="index-num">01</span>
-      <span><span class="index-name">The Vincere Letter</span><span class="index-sub">One letter a week. Free. The place to start.</span></span>
+      <span><span class="index-name">Future-Proof Founder</span><span class="index-sub">Limited January cohort, five one-on-one seats. Coaching for founders and CEOs: find the bottleneck, apply the right AI, execute.</span></span>
       <span class="arrow">→</span>
     </a>
     <a class="work-row reveal" href="coaching.html">
@@ -427,16 +549,21 @@
     </a>
     <a class="work-row reveal" href="consulting.html">
       <span class="index-num">03</span>
-      <span><span class="index-name">Business, AI &amp; Systems</span><span class="index-sub">Systems and AI built inside your business, so it runs without eating your life.</span></span>
+      <span><span class="index-name">Business, AI &amp; Systems</span><span class="index-sub">When you want it built for you, I build it and hand it over.</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="work-row reveal" href="letter.html">
+      <span class="index-num">04</span>
+      <span><span class="index-name">The Vincere Letter</span><span class="index-sub">One letter a week. Free. The place to start.</span></span>
       <span class="arrow">→</span>
     </a>
   </div>
 </section>
 
 <!-- ═══ ONE NEXT STEP ═══ -->
-<section class="subscribe-band">
+<section class="subscribe-band" id="letter">
   <div>
-    <h2 class="subscribe-title reveal">One letter a week.<br>For the man who won&rsquo;t quit.</h2>
+    <h2 class="subscribe-title reveal">Start where you are.</h2>
     <p class="subscribe-sub reveal">Inner order. Real connection. Work that doesn&rsquo;t eat you alive. Faith, systems, and the honest stuff in between &mdash; whatever I&rsquo;m actually working through that week. When you join, I&rsquo;ll send you <em>The Grounding Protocol</em>: a short field manual for the moment what you&rsquo;re standing on can&rsquo;t hold your weight.</p>
     <p class="subscribe-etym reveal">Vincere &middot; Latin, &ldquo;to overcome&rdquo; &middot; the root of my middle name</p>
   </div>
@@ -447,6 +574,7 @@
     </div>
     <p data-subscribe-status style="display:none;font-family:var(--font-mono);font-size:10px;color:var(--amber);letter-spacing:2px;margin-top:12px;text-transform:uppercase;"></p>
     <p style="font-family:var(--font-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:14px;">Free &middot; No daily drip &middot; Unsubscribe anytime</p>
+    <p style="margin-top:28px;"><a class="hero-link" href="#program">Or apply for the January cohort &rarr;</a></p>
   </div>
 </section>
 
@@ -542,6 +670,10 @@
   });
 })();
 </script>
+<script src="js/seats.js"></script>
+<script src="js/noise-order-leverage.js"></script>
+<script src="js/vendor/lenis-1.3.32.min.js"></script>
+<script src="js/smooth.js"></script>
 <script type="module" src="js/site-3d.js"></script>
 </body>
 </html>
